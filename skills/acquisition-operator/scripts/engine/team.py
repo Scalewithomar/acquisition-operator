@@ -35,7 +35,10 @@ def stamp():
 def memory(p):
     notes = [read(f) for f in sorted((p / "memory").glob("*.json"))[-12:]]
     previous = sorted((p / "runs").glob("*/summary.json"))
-    return {"events": notes, "last_run": read(previous[-1]) if previous else None}
+    last = read(previous[-1]) if previous else None
+    if last:
+        last.pop("numbers", None)
+    return {"events": notes, "last_run": last}
 
 
 def note(p, kind, message):
@@ -301,6 +304,53 @@ def run(p, b, config, timeout=90):
         f"Mode {mode} · Model calls {calls} · External writes 0",
     ]
     if not teaching:
+        base = a["scenarios"]["base"]
+        metric = base["metric"].replace("_", " ")
+        result["numbers"] = {
+            "basis": "fictional scenario" if b["fictional"] else "planning assumptions",
+            "stages": base["stages"],
+            "required": [base["entry_needed"], base["middle_needed"], base["target"]],
+            "available": base["entry_available"],
+            "projected_units": base["projected_after_capacity"],
+            "value_at_target": base["value_at_target"],
+            "currency": base["currency"],
+            "metric": base["metric"],
+            "entry_gap": base["entry_gap"],
+            "capacity_gap": base["capacity_gap"],
+            "observed_cohorts": a["observed_cohorts"],
+            "unit_economics": a["unit_economics"],
+        }
+        lines += [
+            "## Numbers · " + result["numbers"]["basis"],
+            " → ".join(
+                str(count) + " " + label.replace("_", " ")
+                for count, label in zip(result["numbers"]["required"], base["stages"])
+            ),
+            f"At target · {base['value_at_target']} {base['currency']} {metric}",
+            f"Projected after known limits · {base['projected_after_capacity']} {base['stages'][-1]}",
+        ]
+        if a["observed_cohorts"]:
+            lines += [
+                "## Supplied cohorts",
+                "| Cohort | Entry | Middle | Outcome | First % | Second % |",
+                "|---|---:|---:|---:|---:|---:|",
+            ]
+            for row in a["observed_cohorts"]:
+                lines.append(
+                    "| "
+                    + " | ".join(
+                        "—" if row[k] is None else str(row[k])
+                        for k in (
+                            "cohort",
+                            "entry",
+                            "middle",
+                            "outcome",
+                            "rate1_pct",
+                            "rate2_pct",
+                        )
+                    )
+                    + " |"
+                )
         write(run_dir / "analysis.json", a)
         lines += [
             "## Scenario checks",

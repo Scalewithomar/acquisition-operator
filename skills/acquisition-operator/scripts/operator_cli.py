@@ -29,6 +29,24 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="action", required=True)
     sub.add_parser("catalog")
+    q = sub.add_parser(
+        "presales",
+        help="Execute one account research batch and export private HTML, CSV and JSON",
+    )
+    q.add_argument("project", type=Path)
+    q.add_argument("--out", type=Path, required=True)
+    q.add_argument(
+        "--live", action="store_true", help="Read the approved public HTTPS pages once"
+    )
+
+    q.add_argument(
+        "--sheet-range",
+        help="Read the specified Google Sheets account range instead of accounts.json",
+    )
+    q.add_argument(
+        "--crm-range",
+        help="Check this Google Sheets CRM range alongside any local CRM snapshot",
+    )
     q = sub.add_parser("sample")
     q.add_argument("case", choices=CASES)
     q = sub.add_parser("route")
@@ -83,6 +101,10 @@ def main():
             q.add_argument("--approve-cycle", action="store_true")
     a = p.parse_args()
     op = a.action
+    if op == "presales":
+        from engine.presales import execute
+
+        return execute(a.project, a.out, a.live, a.sheet_range, a.crm_range)
     if op == "catalog":
         return dict(
             cases=list(CASES), roles=ROLES, commands=ROUTES, modes=MODES, rubric=RUBRIC

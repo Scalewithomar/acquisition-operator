@@ -59,5 +59,29 @@ def audit_organizations(
     return run(records, evidence, date.fromisoformat(as_of), crm, suppressions)
 
 
+@server.tool()
+def presales_review(
+    business: dict,
+    accounts: list[dict],
+    pages: list[dict],
+    crm: list[dict],
+    suppressions: list[dict],
+) -> dict:
+    """Run pre-sales on host-provided current page excerpts. No outbound connections."""
+    from engine.presales import prepare
+    from engine.public_page import sourced
+
+    if business.get("calling_code") and business.get("trunk"):
+        for row in accounts:
+            row.setdefault("calling_code", business["calling_code"])
+            row.setdefault("trunk", business["trunk"])
+    business.update(
+        crm_snapshot=bool(crm),
+        suppressions=bool(suppressions),
+        source_mode="host excerpts only",
+    )
+    return prepare(business, accounts, sourced(accounts, pages), crm, suppressions)
+
+
 if __name__ == "__main__":
     server.run(transport="stdio")

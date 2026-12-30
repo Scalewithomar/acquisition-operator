@@ -1,4 +1,4 @@
-"""Optional real MCP handshake and all six calls over stdio."""
+"""Optional real MCP handshake and all seven calls over stdio."""
 
 import asyncio, sys, json
 from pathlib import Path
@@ -18,9 +18,19 @@ async def main():
         async with ClientSession(r, w) as s:
             await s.initialize()
             tools = await s.list_tools()
-            assert len(tools.tools) == 6
+            assert len(tools.tools) == 7
             for name, args in [
                 ("catalog", {}),
+                (
+                    "presales_review",
+                    dict(
+                        business=data("business.json"),
+                        accounts=data("seeds.json"),
+                        pages=[],
+                        crm=[],
+                        suppressions=[],
+                    ),
+                ),
                 ("team_plan", dict(command="run-team", case="saas")),
                 ("exercise", dict(case="agency")),
                 ("scenarios", dict(brief=data("brief.json"))),

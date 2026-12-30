@@ -10,7 +10,7 @@ Choose the interface your host actually supports. These are portable files and a
 | Hermes, Antigravity or OpenClaw | Use the skill folder if that installation supports it. Otherwise pass the portable instructions, run the CLI or configure MCP if available. No vendor installation path is assumed. |
 | Ollama or LM Studio | [Python provider setup](../docs/INTEGRATIONS.md) for actual separate inference requests. |
 | Agent orchestrator with worker support | Use the native contract below. |
-| Tool-capable MCP host | Use the six [stdio tools](../docs/INTEGRATIONS.md). |
+| Tool-capable MCP host | Use the seven [stdio tools](../docs/INTEGRATIONS.md). |
 
 ## Native contract
 

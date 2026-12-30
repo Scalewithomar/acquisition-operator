@@ -16,6 +16,37 @@ python3 ao.py sample enterprise
 
 Catalog lists the supported IDs. Route previews stage groups without running a model. Role prints the per-agent contract. Sample prints a synthetic brief. Every CLI subcommand supports `--help`.
 
+## Pre-sales from a business brief
+
+In Codex use the [project prompt](../README.md). In a terminal the corresponding command is **presales**, separate from the team runner. Try the included packaging studio with an unused output directory outside any checkout.
+
+```sh
+python3 -B ao.py presales examples --out "$HOME/ao-studio-review-01"
+```
+
+Expected planning output is 100 organizations reached, 20 bookings, 16 attended meetings and four paid deposits of USD 750. That is USD 3,000 if the goal is met. The fictional record stays on hold with zero pages read and zero drafts. Teaching data cannot run live.
+
+For an actual project the host follows the [input specification](../skills/acquisition-operator/references/execute.md) to create business.json and accounts.json together in a private folder. The following paths are illustrative. Use the live flag only with permission to read the listed public websites.
+
+```sh
+python3 -B ao.py presales "$HOME/ao-private/active" --out "$HOME/ao-private/review-01" --live
+```
+
+- **report.html** shows the brief, evidence counts, scenario and filterable records. Set language to ar for Arabic. Open it locally.
+- **queue.csv** includes source, page status, review points, matched channels, role-specific questions, holds and drafts. Import phone numbers as text. Keep this file private.
+- **review.json** preserves the input brief, results and three scenarios. Each step rounds up. The downside and upside vary the close rate by 20% relative, capped at 100%. First receipts equal target times first payment.
+- **tasks.json** contains internal checks by account and owner. Blocked organizations get no tasks. A draft always requires human review.
+
+Score evidence out of 100 with 40 for a current page, 30 for a matched business channel, 10 per site signal up to 20 and 10 for segment fit. Suppression sets the score to zero. A score cannot establish buying intent. CRM matches, duplicate identifiers, missing context, manual flags or unverified channels stop drafting. Partners stay separate.
+
+| Symptom | What to check |
+| --- | --- |
+| Only a worksheet | Open the full project in a tool-capable host and request /presales. The offline team runner can calculate without fetching sources. |
+| No project found | Check that the host can read at least one business source and prepared business.json. Standalone Python reads supplied files only. |
+| No pages read | Check permissions, HTTPS access and source_note in review.json. Omit --live for host excerpts. Match URL, record ID and current UTC date. Respect blocked pages. |
+| No drafts | Check hold in queue.csv and review identity, evidence, context and suppression status. Never remove a stop to manufacture results. |
+| Existing output directory | Use a new folder for each review. Preserve previous runs for comparison. |
+
 ## A complete student project
 
 This walkthrough uses an empty folder and explicitly fictional data. Use a different folder for each learner and business model. The shell examples use POSIX syntax.

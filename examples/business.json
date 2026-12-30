@@ -1,0 +1,17 @@
+{
+  "name":"Fictional design studio",
+  "offer":"Packaging redesign pilot",
+  "buyer":"Packaging suppliers",
+  "market":"Illustrative region",
+  "owner":"Project lead",
+  "buyer_role":"Commercial director",
+  "partner_role":"Partner manager",
+  "success":"First paid deposit in 30 days",
+  "target":4,
+  "rates":[20,80,25],
+  "first_payment":750,
+  "currency":"USD",
+  "fictional":true,
+  "accounts":"seeds.json",
+  "checks":["Exercise only. No website lookup. Check current business pages before use."]
+}

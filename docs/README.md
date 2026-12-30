@@ -1,8 +1,9 @@
-# Acquisition Operator 3.0 · Documentation
+# Acquisition Operator 3.1 · Documentation
 
 | Question | Guide |
 | --- | --- |
 | How do I get a first result? | [Quick start](../README.md) · [الدليل العربي](../START-AR.md) |
+| How does Codex select my project, use connected tools and return pre-sales results? | [Execution and inputs](../skills/acquisition-operator/references/execute.md) · [Run and troubleshoot](OPERATIONS.md) |
 | How do I teach and grade a project? | [Teaching, exercises and grading](TEACHING.md) |
 | What does each model calculate? | [Fifteen calculator cases](MODELS.md) · [Worked answers](../skills/acquisition-operator/references/classroom.md) |
 | Which workflow, mode or role should I choose? | [30 role assignments, 26 commands and rubric](../skills/acquisition-operator/references/team.md) |

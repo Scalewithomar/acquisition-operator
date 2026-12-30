@@ -1,4 +1,4 @@
-# Acquisition Operator V3
+# Acquisition Operator V3.1
 
 **Scale With Omar** · [ابدأ بالعربي](START-AR.md) · [Student workbook](skills/acquisition-operator/references/classroom.md) · [Documentation](docs/README.md) · [License](LICENSE.md)
 
@@ -6,11 +6,19 @@ How many trials does a software product need to win 24 paid workspaces? What if 
 
 **Access terms** · Omar Mohamed grants usage permission to direct recipients, including students in a class he directly shares this with. A public or forwarded link alone does not grant permission. Read the [Direct Recipient License](LICENSE.md).
 
+## Run on a project in Codex
+
+[Download the full project](https://github.com/Scalewithomar/acquisition-operator/releases/download/v3.1.0/acquisition-operator-v3.1.0.zip), extract it and open the folder containing AGENTS.md in Codex. Give the session read access to the business material you want it to use. Paste this in a private session.
+
+> Read AGENTS.md and follow /presales. Run this on one of my projects and assume missing planning inputs without asking me anything. Use available connected readers and public websites. Give me the final numbers, sources, holds, and private HTML and CSV. Do not send or change anything externally.
+
+Codex selects a project from available evidence and prepares the inputs. The [pre-sales engine](docs/OPERATIONS.md) checks supplied websites and delivers a review queue. Your active session determines which apps it can read. If no project is accessible, expect a clearly labeled simulation. The [execution guide](skills/acquisition-operator/references/execute.md) defines the checks and fallback for other models.
+
 ## Start in two minutes
 
 | I want to… | Start here |
 | --- | --- |
-| Try the numbers without installing anything | [Download the student lab](https://github.com/Scalewithomar/acquisition-operator/releases/download/v3.0.0/student-lab.html). Open the HTML file in your browser. Choose a case, predict the bottleneck, then calculate. |
+| Try the numbers without installing anything | [Download the student lab](https://github.com/Scalewithomar/acquisition-operator/releases/download/v3.1.0/student-lab.html). Open the HTML file in your browser. Choose a case and change an input to see the numbers update. |
 | Learn with my chat model | Attach the [portable prompt](portable/acquisition-operator.md) in a private chat with enough context. Paste the request below. |
 | Install the skill in a harness | Copy the complete [acquisition-operator folder](skills/acquisition-operator) or use the [adapter guide](adapters/README.md). |
 | Run a project locally | Follow the [CLI walkthrough](docs/OPERATIONS.md). Core calculations use Python 3.10+ and the standard library. |
@@ -46,7 +54,7 @@ Offline mode makes zero model calls. It calculates the scenario and prepares a w
 
 - Five modes cover learning, coaching, consulting, drafting and a bounded internal review cycle.
 - The browser lab is a local calculator and team explorer. Its interface supports English and Arabic. Role descriptions, case names and some technical terms remain in English.
-- The optional MCP server exposes six tools. Source adapters support saved results and opt-in external research. Aggregate CSV/JSON import works with normalized exports.
+- The optional MCP server exposes seven tools. Source adapters support saved results and opt-in external research. Aggregate CSV/JSON import works with normalized exports.
 - No live outreach, CRM mutations, ad spend, scheduled jobs or customer-facing services are enabled. Hosted model calls and external research can send data and incur charges.
 - The B2B audit, ten playbooks, private HTML reports and sales ledger from V2 remain available. [See migration notes and tests](docs/MAINTENANCE.md).
 

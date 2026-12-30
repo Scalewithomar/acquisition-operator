@@ -1,8 +1,8 @@
 interface:
   display_name: Acquisition Operator
   short_description: Practice 15 revenue models and audit acquisition opportunities
-  default_prompt: Use $acquisition-operator to help me choose a business model
-    and coach me through one exercise, one question at a time.
+  default_prompt: Use $acquisition-operator to run pre-sales on one of my projects.
+    Assume missing planning inputs, use available read tools and return final numbers and drafts.
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:

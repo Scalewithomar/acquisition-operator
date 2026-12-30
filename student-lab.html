@@ -25,7 +25,7 @@ details{border-top:1px solid #dae1dd;padding:12px 0}summary{font-weight:660}a{co
 @media print{button,header{display:none}.hero,.hero p,.hero small{background:white;color:black}section{break-inside:avoid}}
 </style>
 <header><div><span class="brand">SCALE WITH OMAR <i>/</i> ACQUISITION OPERATOR &nbsp; 03</span><button id="lang">العربية</button></div></header>
-<main><div class="row"><span class="meta" id="tag"></span><select id="pick" aria-label="Business model"></select></div>
+<main><noscript>افتح الملف المحفوظ في متصفح يدعم JavaScript. المعاينة وحدها لا تشغل الحسابات. Open the downloaded file in a browser with JavaScript enabled.</noscript><div class="row"><span class="meta" id="tag"></span><select id="pick" aria-label="Business model"></select></div>
 <h1 id="title"></h1><p id="question" dir="auto"></p>
 <div class="cols"><section><h2 id="assumptions"></h2><form id="form"><div class="grid" id="inputs"></div>
 <p class="meta" id="tip"></p><div class="row"><button id="go"></button><button type="button" id="reset"></button></div><p role="alert" id="err"></p></form></section>
@@ -2152,7 +2152,7 @@ for(const k of group){let [role,job]=db.roles[k].split('|'),el=add($('jobs'),'de
 set('grading',t('04   Assessment criteria','٤   معايير التقييم'));set('grade',db.grades.length?t('Latest score ','آخر تقييم ')+fmt(db.grades[0].score)+'/100':t('Give one piece of evidence for each rating.','حدد دليل لكل درجة في التقييم.'));
 $('criteria').replaceChildren();for(const [k,[w,desc]] of Object.entries(db.rubric)){let row=add($('criteria'),'div',null,'row');add(row,'span',desc);add(row,'b',(db.grades.length?db.grades[0].items[k].points+' / ':'')+w)}
 $('history').hidden=!db.runs.length;set('recent',t('Recent runs','آخر المراجعات'));$('log').replaceChildren();for(const r of db.runs){let el=add($('log'),'details',null);add(el,'summary',[r.id.slice(0,8),r.mode,r.provider,r.hold?'HOLD':'DRAFT'].join(' / '));add(el,'p',r.decision);add(el,'p',r.next)}
-if(reset)solved=false;clear();if(solved)calc()
+clear();if($('form').checkValidity())calc()
 }
 function clear(){ $('bars').replaceChildren();set('money','');set('explain','');set('decision',t('Predict the bottleneck before calculating.','توقع أول مشكلة هتقابلك قبل ما تحسب.')) }
 function calc(){let d=Object.fromEntries(new FormData($('form'))),a=db.cases[$('pick').value].analysis.scenarios.base;
@@ -2163,5 +2163,5 @@ set('decision',t('Reach gap ','العجز في الوصول ')+fmt(Math.max(0,fi
 const gross=d.target*d.price,fee=d.fee_pct===undefined?100:+d.fee_pct;set('money',t('At target · ','عند تحقيق الهدف · ')+(ar?arabic[$('pick').value][5]:words(a.metric))+' '+fmt(gross*fee/100)+' '+a.currency+(d.fee_pct===undefined?'':' / GMV '+fmt(gross)));
 set('explain',t('Projected paid units after known limits · ','المبيعات المتوقعة بعد حدود التنفيذ المعروفة · ')+fmt(Math.min(cap,d.available*d.rate1*d.rate2/10000)));
 }
-$('form').onsubmit=e=>{e.preventDefault();calc()};$('form').oninput=()=>{solved=false;clear()};$('reset').onclick=()=>draw();$('pick').onchange=()=>draw();$('lang').onclick=()=>{ar=!ar;draw(false)};draw();
+$('form').onsubmit=e=>{e.preventDefault();calc()};$('form').oninput=()=>{clear();if($('form').checkValidity()){calc()}else{set('decision',t('Complete the required fields. Rates must be above 0 and at most 100%.','كمل البيانات. النسب لازم تكون أكبر من صفر ولحد ١٠٠٪.'))}};$('reset').onclick=()=>draw();$('pick').onchange=()=>draw();$('lang').onclick=()=>{ar=!ar;draw(false)};draw();
 </script></html>
