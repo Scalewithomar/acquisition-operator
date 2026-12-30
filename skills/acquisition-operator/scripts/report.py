@@ -17,20 +17,20 @@ ST = {
     "priority": "معاينة فقط",
 }
 CUES = {
-    "whatsapp": "واتساب",
-    "booking": "حجز",
-    "form": "حقول إدخال",
-    "callback": "اتصال للتأكيد أو الرجوع",
-    "implants": "زراعة",
-    "ortho": "تقويم",
-    "portfolio": "أعمال سابقة",
+    "trial": "تجربة المنتج",
+    "checkout": "إتمام الشراء",
+    "proposal": "طلب عرض سعر",
+    "enroll": "التسجيل",
+    "download": "تحميل عينة",
+    "match": "طلب مزود خدمة",
+    "contact": "التواصل",
 }
 V = {
-    "branches": "الفروع",
+    "scale": "حجم النشاط",
     "economics": "الجدوى الاقتصادية",
     "campaign": "وجود حملة نشطة",
     "interest": "نية الشراء",
-    "followup_gap": "فجوة المتابعة",
+    "conversion_gap": "عائق في التحويل",
     "tech_gap": "فجوة تقنية",
     "decision_maker": "الوصول لصاحب القرار",
 }
@@ -47,7 +47,7 @@ def card(r):
     kind = (
         "شريك"
         if r["kind"] == "partner"
-        else "مركز" if r["kind"] == "center" else "أخرى"
+        else "مشتري محتمل" if r["kind"] == "buyer" else "أخرى"
     )
     state = "شريك محتمل" if r["kind"] == "partner" and stage == "review" else ST[stage]
     start = f"""<article data-group="{esc(r['kind'])}" data-stage="{esc(stage)}">
@@ -84,26 +84,13 @@ def card(r):
         for k, x in r["verified"].items()
     )
     extra = esc(" · ".join(r["reason"]))
-    if r["kind"] == "partner":
-        topic = "هل الشريك عنده مركز مناسب في مصر يوافق على مقدمة؟"
-    elif "callback" in r["cues"]:
-        topic = "اختبر انتقال طلب الموعد لموظف التأكيد."
-    elif "form" in r["cues"] and "whatsapp" in r["cues"]:
-        topic = "راجع طريقة التعامل مع طلب من أكتر من قناة."
-    elif "branches" in r["verified"] and r["verified"]["branches"]["value"]:
-        topic = "اسأل عن إسناد الطلب للفرع ومتابعة نتيجته."
-    else:
-        topic = "راجع مصير الاستفسار بعد أول رد."
-    cx = (
-        "اسأل عن زمن تسليم التقارير للعميل ورضاه عن وضوح الحضور."
-        if r["kind"] == "partner"
-        else "اسأل عن وقت الرد الفعلي. لم نرسل طلب حجز تجريبيا."
-    )
-    revenue = (
-        "اطلب عدد المقدمات الفعلية والتكلفة لكل مركز دفع."
-        if r["kind"] == "partner"
-        else "اطلب أعدادا مجمعة وهامش الحالة قبل تقدير أي عائد."
-    )
+    partner = r["kind"] == "partner"
+    topic = ("راجع موافقة الطرفين على التعارف." if partner else
+             "حدد خطوة واحدة بين أول اهتمام وأول عملية دفع، واسأل عن عدد من أكملوها.")
+    cx = ("اسأل عن جودة الإحالات." if partner else
+          "اسأل عن أول نتيجة يحصل عليها العميل بعد الدفع.")
+    revenue = ("راجع تكلفة كل إحالة تحولت لعميل." if partner else
+               "راجع المبلغ المحصل والتكلفة المباشرة لكل عملية.")
     preview = (
         (
             '<details><summary>معاينة محلية فقط</summary><pre dir="ltr">'
@@ -122,7 +109,7 @@ def card(r):
 <details><summary>تفاصيل التدقيق والأدلة</summary>
 <p><b>النشاط</b> • {kind}، {esc(r['area'])}.</p>
 <p><b>التسويق</b> • الإشارات النصية في الصفحات المتاحة تشمل {esc(cues)}. ظهور كلمة لا يثبت تشغيل أداة.</p>
-<p><b>مسار الحجز</b> • {topic}</p>
+<p><b>مسار الشراء</b> • {topic}</p>
 <p><b>التقنية</b> • راجع الربط وسجل المهام مع المسؤول بإذنه.</p>
 <p><b>تجربة العميل</b> • {cx}</p>
 <p><b>الإيراد</b> • {revenue}</p>
@@ -165,7 +152,7 @@ small{color:#087466;font:700 12px/1.6 system-ui;letter-spacing:.4px}header small
         + check
         + """. مفيش رفع أو إرسال.
 <details><summary>إزاي تقرأ الأرقام؟</summary>الدرجة بتجمع الأدلة المتاحة. الغياب ما يثبتش إن الجهة ضعيفة. التغطية مؤشر لاكتمال البحث، مش احتمال شراء. الترتيب للمراجعة أولا، والشراكات منفصلة. المعاينة تحتاج 70 نقطة وتغطية 65% ودليل على اهتمام وفجوة ووصول لصاحب قرار، ومن غير تعارض. روابط المواقع ممكن تنقل لصفحات خارجية. النتائج مبنية على النص المتاح أو مقتطف البحث عند تعذر فتح الصفحة.</details></div>
-<nav><input id="q" type="search" aria-label="بحث" placeholder="ابحث بالاسم أو المنطقة أو الكود"><select id="kind" aria-label="النوع"><option value="">كل الجهات</option><option value="center">المراكز</option><option value="partner">الشركاء</option></select><select id="stage" aria-label="المرحلة"><option value="">كل الحالات</option>"""
+<nav><input id="q" type="search" aria-label="بحث" placeholder="ابحث بالاسم أو المنطقة أو الكود"><select id="kind" aria-label="النوع"><option value="">كل الجهات</option><option value="buyer">المشترون المحتملون</option><option value="partner">الشركاء</option></select><select id="stage" aria-label="المرحلة"><option value="">كل الحالات</option>"""
         + options
         + """</select></nav>
 <p id="n" class="sub"></p><div id="grid">"""

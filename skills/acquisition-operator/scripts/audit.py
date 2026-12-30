@@ -19,17 +19,17 @@ NAMES = {
     "fit": "تطابق الشريحة",
     "potential": "إمكانات النشاط",
     "marketing": "نشاط التسويق",
-    "funnel": "فجوة الحجز",
+    "funnel": "عائق في التحويل",
     "tech": "فجوة تقنية",
     "intent": "اهتمام بالشراء",
     "access": "الوصول للإدارة",
     "quality": "جودة الدليل",
 }
 FLAGS = {
-    "branches": ("potential", 7),
+    "scale": ("potential", 7),
     "economics": ("potential", 8),
     "campaign": ("marketing", 10),
-    "followup_gap": ("funnel", 15),
+    "conversion_gap": ("funnel", 15),
     "tech_gap": ("tech", 10),
     "interest": ("intent", 10),
     "decision_maker": ("access", 10),
@@ -75,11 +75,8 @@ def normalize_phone(x):
     s = re.sub("[(). -]", "", v)
     if s.startswith("00"):
         s = "+" + s[2:]
-    if re.fullmatch("01[0125][0-9]{8}", s):
-        s = "+2" + s
-    if re.fullmatch("201[0125][0-9]{8}", s):
-        s = "+" + s
-    return s if re.fullmatch(r"\+201[0125][0-9]{8}", s) else ""
+    # International format only. Do not guess a country code.
+    return s if re.fullmatch(r"\+[1-9][0-9]{6,14}", s) else ""
 
 
 def normalize_email(x):
@@ -119,22 +116,22 @@ def fresh(s, on):
 def mentions(s, p, e):
     s = digits(s)
     nums = re.findall(
-        r"(?<!\d)(?:\+?2[. ()-]*)?0[. ()-]*1[. ()-]*[0125](?:[. ()-]*\d){8}(?!\d)", s
+        r"(?<![+0-9])(?:\+|00)[1-9](?:[. ()-]*[0-9]){6,14}(?![. ()-]*[0-9])", s
     )
     mails = re.findall(r"[a-z0-9_.+%-]+@[a-z0-9.-]+\.[a-z]{2,}", s.casefold())
     return bool(p and p in [normalize_phone(i) for i in nums]), bool(e and e in mails)
 
 
 def indicators(s):
-    # Text cues only. Never infer installed software, missed bookings or consent.
+    # The reviewer must confirm that the path actually exists.
     tests = {
-        "whatsapp": r"whats\s?app|wa\.me|واتس",
-        "form": r"fill (?:in|out) the form|\[input[^\]]*\]|طلب موعد|نموذج حجز",
-        "callback": r"reception will call|call me back|we.ll call you|سنتصل بك",
-        "booking": r"book (?:a|an|your|on|at)\b|request (?:an )?appointment|احجز",
-        "implants": r"implant|زراعة الأسنان",
-        "ortho": r"orthodont|تقويم الأسنان",
-        "portfolio": r"case stud|portfolio|سابقة أعمال|دراسة حالة",
+        "trial": r"start (?:a |your )?(?:free )?trial|جرب مجانا|تجربة مجانية",
+        "checkout": r"checkout|add to cart|buy now|أضف للسلة|اشتري الآن",
+        "proposal": r"request (?:a )?(?:quote|proposal)|اطلب عرض سعر",
+        "enroll": r"enroll|apply now|انضم للدفعة|سجل الآن",
+        "download": r"download (?:a |the )?(?:sample|preview)|حمل عينة",
+        "match": r"post (?:a )?request|find (?:a )?provider|أضف طلب",
+        "contact": r"contact us|تواصل معنا|fill (?:in|out) the form",
     }
     return [k for k, r in tests.items() if re.search(r, s, re.I)]
 
@@ -148,7 +145,7 @@ def run(rows, evidence, on, crm=None, blocked=()):
         k = code(r["id"])
         if k in seeds:
             raise ValueError("Duplicate ID " + k)
-        if r["kind"] not in ("center", "partner", "other") or not txt(r["name"]):
+        if r["kind"] not in ("buyer", "partner", "other") or not txt(r["name"]):
             raise ValueError("Check name or kind " + k)
         seeds[k] = r
         for token in identity(r):
@@ -256,19 +253,16 @@ def run(rows, evidence, on, crm=None, blocked=()):
             reasons.append("وسيلة غير مطابقة للمصدر")
         if not proofs:
             reasons.append("المصدر يحتاج إعادة فحص")
-        if r["kind"] == "other" or r.get("country") != "EG":
-            reasons.append("خارج الشريحة")
+        matched = flag(r.get("fit_confirmed", False))
+        if r["kind"] == "other" or not matched:
+            reasons.append("تأكد من تطابق الجهة مع شروط الشريحة")
         # Each positive item must be dated, documented and reviewed by the operator.
         points = {f: 0 for f in MAX}
         unknown = set(FLAGS)
         verified = {}
-        if active and facts and proofs and r.get("country") == "EG":
-            points["fit"] = {"center": 20, "partner": 15, "other": 0}[r["kind"]]
-            if flag(r.get("public_path", False)) and any(
-                set(v["cues"])
-                & {"booking", "form", "whatsapp", "callback", "portfolio"}
-                for v in proofs
-            ):
+        if active and facts and proofs and matched:
+            points["fit"] = {"buyer": 20, "partner": 15, "other": 0}[r["kind"]]
+            if flag(r.get("public_path", False)) and any(v["cues"] for v in proofs):
                 points["marketing"] = 5
         if phoneok or emailok:
             points["quality"] = 5
@@ -281,9 +275,11 @@ def run(rows, evidence, on, crm=None, blocked=()):
                 continue
             if type(o["value"]) != bool:
                 raise ValueError("Verified flags must be true/false")
+            if o.get("basis") not in ("public", "first_party", "authorized_audit"):
+                raise ValueError("Missing evidence basis")
             if field in (
                 "interest",
-                "followup_gap",
+                "conversion_gap",
                 "tech_gap",
                 "decision_maker",
                 "economics",
@@ -299,11 +295,11 @@ def run(rows, evidence, on, crm=None, blocked=()):
         if "interest" in verified and not verified["interest"]["value"]:
             reasons.append("لا يوجد اهتمام حاليا")
         if (
-            "followup_gap" in verified
-            and not verified["followup_gap"]["value"]
+            "conversion_gap" in verified
+            and not verified["conversion_gap"]["value"]
             and not points["tech"]
         ):
-            reasons.append("لم تظهر فجوة متابعة")
+            reasons.append("لم يظهر عائق في التحويل")
         if "decision_maker" in verified and not verified["decision_maker"]["value"]:
             reasons.append("لم يتم الوصول لصاحب القرار")
         if not points["fit"]:
@@ -337,15 +333,11 @@ def run(rows, evidence, on, crm=None, blocked=()):
             ""
             if stopped
             else txt(r.get("question", ""))
-            or "من آخر 20 استفسار لنفس الخدمة كام واحد حجز، ومين عليه المتابعة؟"
+            or "فين أكبر عائق بين أول اهتمام العميل وبين أول عملية دفع؟"
         )
         if r["kind"] == "partner" and not r.get("question") and not stopped:
-            question = "هل فيه مركز مناسب لديمو مشترك بإذن الإدارة؟"
-        offer = (
-            "Referral discussion"
-            if r["kind"] == "partner"
-            else "Booking workflow demo" if r["kind"] == "center" else "review"
-        )
+            question = "هل فيه جهة مناسبة وافقت على إنك تعرفنا ببعض؟"
+        offer = "Referral discussion" if r["kind"] == "partner" else "Needs review"
         cues = sorted(set(c for v in proofs for c in v["cues"]))
         if stopped:
             next_step = "استبعاد من أي إجراء"
@@ -356,13 +348,13 @@ def run(rows, evidence, on, crm=None, blocked=()):
         elif flag(r.get("hold", False)):
             next_step = "راجع العلاقة مع الشريك قبل اختيار مدخل واحد"
         elif r["kind"] == "partner":
-            next_step = "تأكد من وجود عميل مصري مناسب وموافقته على المقدمة"
+            next_step = "تأكد من ملاءمة الجهة وموافقتها على التعارف"
         elif stage == "priority":
-            next_step = "راجع مصدر التأهيل وجهز ديمو بعد الموافقة"
+            next_step = "راجع أدلة التأهيل وحدد الخطوة المناسبة بعد الموافقة"
         elif reasons != ["مطلوب تأهيل تجاري"]:
             next_step = "راجع سبب التعليق قبل التواصل"
         else:
-            next_step = "تأكد من مسؤول المتابعة ثم اختبر الفرضية بإذنه"
+            next_step = "راجع الفرضية مع صاحب القرار بعد موافقته"
         fields = dict(
             ao_external_id=k,
             ao_score=score,

@@ -1,8 +1,8 @@
 interface:
   display_name: Acquisition Operator
-  short_description: Audit prospects, review evidence and plan customer acquisition
-  default_prompt: Use $acquisition-operator to audit my latest prospects and show
-    the next three checks without contacting anyone.
+  short_description: Practice six business models and audit acquisition opportunities
+  default_prompt: Use $acquisition-operator to help me choose a business model
+    and coach me through one exercise, one question at a time.
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:

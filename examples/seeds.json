@@ -1,15 +1,14 @@
 [
   {
     "id": "DEMO-01",
-    "name": "Fictional Dental Center",
-    "kind": "center",
-    "country": "EG",
-    "area": "Cairo",
-    "url": "https://clinic.example.org/",
+    "name": "Paper Kite Supply",
+    "kind": "buyer",
+    "fit_confirmed": true,
+    "url": "https://paper-kite.example.org/",
     "date": "2026-01-10",
-    "fact": "Synthetic example of an appointment request page.",
-    "question": "Who follows up on appointment requests?",
-    "email": "desk@clinic.example.org",
+    "fact": "Fictional packaging supplier in the agency's target segment with a public quote form.",
+    "question": "Where do qualified inquiries drop out of the quote process?",
+    "email": "sales@paper-kite.example.org",
     "public_path": true
   }
 ]

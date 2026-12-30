@@ -2,18 +2,29 @@
 
 **A practical customer acquisition workflow by Scale With Omar** · [ابدأ بالعربي](START-AR.md) · [Use terms](LICENSE.md)
 
-Use one fictional clinic to learn how to qualify a lead, check the evidence behind a score, and calculate how many demos you can actually deliver. Then bring your own business brief to the ten acquisition exercises.
+Start with what the customer pays for. A designer can sell app subscriptions, custom projects or downloadable templates. Those three businesses need different sales calculations.
 
 **Permission to use this material is limited to people Omar Mohamed directly shares it with**, including students in a class he shares it with. A forwarded link or public discovery does not grant permission. See the [Direct Recipient License](LICENSE.md).
 
+## Pick a business model
+
+| Payment model | Case code | What you will decide |
+| --- | --- | --- |
+| Monthly SaaS subscription | [saas](skills/acquisition-operator/references/classroom.md#saas-subscription) | Can better activation reduce the trials needed for 24 paid workspaces? |
+| Physical e-commerce | [ecommerce](skills/acquisition-operator/references/classroom.md#physical-e-commerce) | Will more visitors help when inventory is limited? |
+| Project-based services | [agency](skills/acquisition-operator/references/classroom.md#project-based-agency) | How many deposits can the team accept for this month's starts? |
+| Live course | [cohort](skills/acquisition-operator/references/classroom.md#cohort-based-education) | Would better attendance solve a teaching capacity problem? |
+| One-time digital sale | [digital](skills/acquisition-operator/references/classroom.md#one-time-digital-product) | How many refunds can you absorb while keeping 40 sales? |
+| Transaction commission | [marketplace](skills/acquisition-operator/references/classroom.md#two-sided-marketplace) | How much of the money buyers pay belongs to the platform? |
+
 ## Start in a chat
 
-1. Open the [single-file prompt](portable/acquisition-operator.md). Choose **Raw** and copy the full text, or download the file and attach it in a private chat.
-2. Paste the request below after the instructions. No API keys or browsing are needed for the exercise.
+1. Copy the [single-file prompt](portable/acquisition-operator.md) using **Raw**, or attach the file to a private chat. No API keys, browsing or Python are required for this exercise.
+2. Choose a code above and replace `[case]` in this message.
 
-> Use Acquisition Operator V2. Walk me through the fictional clinic exercise. Ask me to score the evidence before showing your answer. Then calculate how many demo slots and implementation hours we need. Use only the supplied exercise. Do not browse or contact anyone.
+> Coach me through [case]. Give me the problem without the solution. Ask one question at a time and wait for my answer. Start with what counts as a sale, then work backward through conversion rates. Give hints before corrections. End by changing one input and ask whether my decision changes. Use only the fictional data. Do not contact anyone.
 
-3. Try changing attendance to 60%. What changes, and what stays fixed? Check that you now need 25 slots and can still implement 4 accounts.
+3. Open the [worked exercises](skills/acquisition-operator/references/classroom.md) and expand your solution when ready. For a hybrid business, work through each revenue stream separately.
 
 ## Choose your setup
 
@@ -28,30 +39,34 @@ Text-only models can reason over supplied evidence. File access, web research, c
 
 ## Run the offline lab
 
-Use Python 3.9+ with timezone data for Africa/Cairo. The scripts use the standard library. If your system lacks timezone data, install `tzdata` in your Python environment. On Windows, use `py -3` in place of `python3` if needed.
+Use Python 3.9+ with the standard library. Date defaults use UTC. On Windows, use `py -3` in place of `python3` if needed.
 
-Run these commands from the repository root. Use a fresh output folder each time. The scripts refuse to overwrite existing files.
+Run these commands from the repository root. The first two compare 40% and 30% activation. Check that the required trial count rises from 300 to 400. Substitute any case code from the table.
+
+The remaining commands demonstrate the optional B2B ledger and organizational audit using a fictional packaging supplier as a potential agency client. Use a fresh output folder each time. The scripts refuse to overwrite existing files.
 
 ```sh
-python3 -B skills/acquisition-operator/scripts/funnel.py plan
+python3 -B skills/acquisition-operator/scripts/funnel.py plan --case saas
+python3 -B skills/acquisition-operator/scripts/funnel.py plan --case saas --rate1 30
 python3 -B skills/acquisition-operator/scripts/funnel.py demo --on 2026-01-10
 mkdir output
 python3 -B skills/acquisition-operator/scripts/audit.py examples/seeds.json output/audit.json --evidence examples/evidence.json --on 2026-01-10
 python3 -B skills/acquisition-operator/scripts/report.py output/audit.json output/report.html
 ```
 
-Open `output/report.html` in a browser for the Arabic report. The sample should have **30/100** for evidence of fit, **50%** evidence coverage and **research** status. The booking form supports a public contact path. It tells you nothing about the clinic's buying intent. [Read the worked example](skills/acquisition-operator/references/classroom.md).
+Open `output/report.html` in a browser for the Arabic report. The sample should have **30/100** for evidence of fit, **50%** evidence coverage and **research** status. A quote form gives buyers a way to reach the supplier. It tells you nothing about whether the supplier wants to hire the agency. [Read the worked example](skills/acquisition-operator/references/classroom.md).
 
 ## Apply it to your own work
 
 > My business is [business and market]. I serve [buyer] when [trigger]. My offer is [offer and exclusions]. Success means [event] by [date]. I have [budget], [sales hours] and [delivery hours]. Here is my anonymized evidence by channel and date [data]. Choose one primary channel and one supporting channel, show the assumptions and design one test with a decision date and stop rule. Draft only.
 
 - [Ten exercises](skills/acquisition-operator/references/plays.md) cover channel planning, warm and cold outreach, lead magnets, hooks, content calendars, paid acquisition, referrals, affiliates and performance review.
-- [Prospecting guide](skills/acquisition-operator/references/prospecting.md) explains evidence fields, deduplication, opt-outs, scoring and offline CRM previews. The automated rubric is specific to Egyptian centers and partners. Adapt it manually for another sector or country.
-- [Funnel calculator](skills/acquisition-operator/scripts/funnel.py) uses fictional EGP amounts. Run `plan --help` for parameters. For example, `plan --show 60` changes attendance. A separate review ledger uses its own `target` field and a 30-day window. Plan flags do not change it.
+- [Prospecting guide](skills/acquisition-operator/references/prospecting.md) explains evidence fields, deduplication, opt-outs, scoring and offline CRM previews. Score business accounts and referral partners only. Confirm the target criteria before setting `fit_confirmed`. Use anonymous aggregate counts for consumer funnels.
+- [Funnel calculator](skills/acquisition-operator/scripts/funnel.py) uses fictional 30-day USD scenarios. Override `--target`, `--rate1`, `--rate2`, `--available`, `--capacity`, `--price` and marketplace `--fee-pct` as needed. Rates are percentages. `--currency` labels your amounts without converting them. `value_at_target` assumes the goal is met even when there is a capacity gap. An unspecified cap means capacity is unknown.
+- The optional B2B sales ledger tracks one sales process with meetings and contracts. Use `funnel.py init FILE.json --target 4 --currency USD` to start a private ledger and `funnel.py review FILE.json --on YYYY-MM-DD` to review it. Use the [ledger fields](skills/acquisition-operator/references/plays.md#sales-led-b2b-ledger-only) only if the stages match your business.
 - [Source adapters](skills/acquisition-operator/scripts/sources.py) can read saved Parallel results offline. Live Parallel, Firecrawl and Hunter modes require separate credentials, explicit cost approval and `--allow-billable`. They send queries or business domains to external providers. They are optional and outside the classroom exercise.
 
-Keep real records outside the repository. Never include credentials, patient data or personal contact lists in prompts or commits. The examples are fictional. No script sends outreach or writes to a CRM. The optional `--model` switch on funnel demo and review requests a draft from an existing local Ollama service. Omit it for offline calculations.
+Keep real records outside the repository. Never include credentials, sensitive personal data or personal contact lists in prompts or commits. The examples are fictional. No script sends outreach or writes to a CRM. The optional `--model` switch on funnel demo and review requests a draft from an existing local Ollama service. Omit it for offline calculations.
 
 ## Check the installation
 

@@ -1,9 +1,9 @@
 [
   {
     "id": "DEMO-01",
-    "url": "https://clinic.example.org/appointments",
+    "url": "https://paper-kite.example.org/quote",
     "date": "2026-01-10",
     "provider": "official",
-    "text": "Fictional demonstration only. Request an appointment using our form or email desk@clinic.example.org for booking help."
+    "text": "Fictional exercise. Request a quote for custom packaging via our form or contact sales@paper-kite.example.org for help."
   }
 ]

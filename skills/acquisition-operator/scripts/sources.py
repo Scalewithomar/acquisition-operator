@@ -5,12 +5,11 @@ from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit, urlencode
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 from urllib.error import HTTPError, URLError
-from zoneinfo import ZoneInfo
-from datetime import datetime
+from datetime import datetime, timezone
 
 
 def today():
-    return datetime.now(ZoneInfo("Africa/Cairo")).date().isoformat()
+    return datetime.now(timezone.utc).date().isoformat()
 
 
 def page(url):
