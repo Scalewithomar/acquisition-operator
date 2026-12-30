@@ -1,0 +1,15 @@
+[
+  {
+    "id": "DEMO-01",
+    "name": "Fictional Dental Center",
+    "kind": "center",
+    "country": "EG",
+    "area": "Cairo",
+    "url": "https://clinic.example.org/",
+    "date": "2026-01-10",
+    "fact": "Synthetic example of an appointment request page.",
+    "question": "Who follows up on appointment requests?",
+    "email": "desk@clinic.example.org",
+    "public_path": true
+  }
+]

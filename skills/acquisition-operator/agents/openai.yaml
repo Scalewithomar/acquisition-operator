@@ -1,0 +1,14 @@
+interface:
+  display_name: Acquisition Operator
+  short_description: Audit prospects, review evidence and plan customer acquisition
+  default_prompt: Use $acquisition-operator to audit my latest prospects and show
+    the next three checks without contacting anyone.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

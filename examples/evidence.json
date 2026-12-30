@@ -1,0 +1,9 @@
+[
+  {
+    "id": "DEMO-01",
+    "url": "https://clinic.example.org/appointments",
+    "date": "2026-01-10",
+    "provider": "official",
+    "text": "Fictional demonstration only. Request an appointment using our form or email desk@clinic.example.org for booking help."
+  }
+]
