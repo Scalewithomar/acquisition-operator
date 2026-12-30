@@ -1,6 +1,6 @@
 interface:
   display_name: Acquisition Operator
-  short_description: Practice six business models and audit acquisition opportunities
+  short_description: Practice 15 revenue models and audit acquisition opportunities
   default_prompt: Use $acquisition-operator to help me choose a business model
     and coach me through one exercise, one question at a time.
   icon_small: assets/icon.svg

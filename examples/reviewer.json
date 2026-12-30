@@ -1,0 +1,11 @@
+{
+"business":{"rating":4,"evidence":"Defines the paid workspace and onboarding limit.","feedback":"Retain the workspace denominator."},
+"market":{"rating":2,"evidence":"Only synthetic internal cohorts were supplied.","feedback":"Add one dated source for the alternative."},
+"icp":{"rating":2,"evidence":"Names teams but gives no exclusions.","feedback":"Exclude single users and record the purchase trigger."},
+"offer":{"rating":3,"evidence":"Monthly $25 plan, first report as activation.","feedback":"Document the support boundary."},
+"acquisition":{"rating":2,"evidence":"300 trials assumed, channel costs missing.","feedback":"Show one reachable channel and cost ceiling."},
+"funnel":{"rating":4,"evidence":"Feb cohort tracks 150 trials, 60 activations and 12 payments.","feedback":"Keep cohorts separate."},
+"finance":{"rating":2,"evidence":"MRR is separate from profit, costs unknown.","feedback":"Supply variable servicing cost."},
+"execution":{"rating":3,"evidence":"The student owns a 30-day pilot.","feedback":"Add a milestone on day seven."},
+"measurement":{"rating":3,"evidence":"Activation comparison specified.","feedback":"Add a refund guardrail."}
+}

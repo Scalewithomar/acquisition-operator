@@ -1,0 +1,2167 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Scale With Omar · Acquisition Operator</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f2ed;color:#152c2d;font:16px/1.55 system-ui,sans-serif}
+main,header>div{max-width:1160px;margin:auto;padding:20px 32px}header{background:#102d30;color:#fcfcf5}
+header>div,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:760;letter-spacing:.09em;font-size:14px}.brand i{color:#d2f881;font-style:normal}small,.meta{font-size:13px;font-weight:630;color:#456061}
+button,select,input{font:inherit;padding:9px 13px;border:1px solid #bdc9c4;border-radius:8px;background:white;color:inherit;max-width:100%}
+button,select,summary{cursor:pointer}button{background:#12393c;color:white;font-weight:600;border-color:transparent}
+header button,#go{background:#d2f881;color:#132e30}
+h1{font-size:clamp(28px,4vw,46px);line-height:1.15;letter-spacing:-.035em;margin:14px 0}
+:lang(ar){letter-spacing:normal}h2{font-size:21px;margin:0 0 13px}p{margin:8px 0 16px}
+section{min-width:0;overflow-wrap:anywhere;margin:16px 0;background:white;border:1px solid #d9dfda;border-radius:16px;padding:22px}
+.grid,.cols,.bars,.rail{display:grid;gap:14px}.cols{grid-template-columns:1.05fr 1fr}.grid{grid-template-columns:repeat(3,1fr)}
+input{width:100%;display:block;margin-top:5px;font-variant-numeric:tabular-nums}label{font-size:14px;font-weight:600}
+.hero{background:#12393c;color:white;border:none}.hero small{color:#c4e4df}.hero p{color:#d1e6e2}.bars{margin:17px 0}
+.track{height:10px;border-radius:10px;background:#375659;margin:6px 0;overflow:hidden}.fill{height:100%;border-radius:10px;background:#cafa80}
+#decision{border-inline-start:3px solid #d2f881;padding-inline-start:12px;font-weight:600}.num{font-weight:730;font-size:23px}
+.rail{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.rail div{background:#eff5f1;border-radius:10px;padding:12px}
+details{border-top:1px solid #dae1dd;padding:12px 0}summary{font-weight:660}a{color:#0d6665}footer{padding:15px 0 40px}
+[hidden]{display:none!important}#err{color:#9b2727}#question{max-width:780px}
+@media(max-width:820px){.cols{grid-template-columns:1fr;gap:0}.grid{grid-template-columns:1fr 1fr}main,header>div{padding:16px}section{margin:8px 0;padding:16px}.cols section{min-width:0}}
+@media print{button,header{display:none}.hero,.hero p,.hero small{background:white;color:black}section{break-inside:avoid}}
+</style>
+<header><div><span class="brand">SCALE WITH OMAR <i>/</i> ACQUISITION OPERATOR &nbsp; 03</span><button id="lang">العربية</button></div></header>
+<main><div class="row"><span class="meta" id="tag"></span><select id="pick" aria-label="Business model"></select></div>
+<h1 id="title"></h1><p id="question" dir="auto"></p>
+<div class="cols"><section><h2 id="assumptions"></h2><form id="form"><div class="grid" id="inputs"></div>
+<p class="meta" id="tip"></p><div class="row"><button id="go"></button><button type="button" id="reset"></button></div><p role="alert" id="err"></p></form></section>
+<section class="hero" aria-live="polite"><small id="mini"></small><h2 id="result"></h2><div id="bars" class="bars"></div><div id="decision"></div><p id="money"></p><small id="explain"></small></section></div>
+<section><h2 id="team"></h2><p id="teamtip" class="meta"></p><div class="rail" id="flow"></div><div id="jobs"></div></section>
+<section id="history" hidden><h2 id="recent"></h2><div id="log"></div></section>
+<section><h2 id="grading"></h2><p id="grade"></p><div id="criteria"></div></section>
+<footer><small>© 2026 Scale With Omar · Direct recipients only · <a href="https://github.com/Scalewithomar/acquisition-operator/blob/main/LICENSE.md">License</a></small></footer>
+</main>
+<script>
+const db={
+  "cases": {
+    "saas": {
+      "name": "Monthly reporting software",
+      "goal": "Could a prefilled report improve first value?",
+      "inputs": {
+        "target": 24,
+        "rate1": 40,
+        "rate2": 20,
+        "available": 300,
+        "capacity": 30,
+        "price": 25,
+        "currency": "USD"
+      },
+      "fictional": true,
+      "analysis": {
+        "scenarios": {
+          "low": {
+            "scenario_only": true,
+            "case": "saas",
+            "window_days": 30,
+            "stages": [
+              "trials",
+              "activated_workspaces",
+              "paid_workspaces"
+            ],
+            "target": 24,
+            "rates_pct": [
+              40,
+              16.0
+            ],
+            "middle_needed": 150,
+            "entry_needed": 375,
+            "entry_available": 300,
+            "entry_gap": 75,
+            "capacity": 30,
+            "capacity_gap": 0,
+            "projected_before_capacity": 19.2,
+            "projected_after_capacity": 19.2,
+            "currency": "USD",
+            "unit_price": 25,
+            "metric": "new_monthly_recurring_revenue",
+            "value_at_target": 600.0
+          },
+          "base": {
+            "scenario_only": true,
+            "case": "saas",
+            "window_days": 30,
+            "stages": [
+              "trials",
+              "activated_workspaces",
+              "paid_workspaces"
+            ],
+            "target": 24,
+            "rates_pct": [
+              40,
+              20.0
+            ],
+            "middle_needed": 120,
+            "entry_needed": 300,
+            "entry_available": 300,
+            "entry_gap": 0,
+            "capacity": 30,
+            "capacity_gap": 0,
+            "projected_before_capacity": 24.0,
+            "projected_after_capacity": 24.0,
+            "currency": "USD",
+            "unit_price": 25,
+            "metric": "new_monthly_recurring_revenue",
+            "value_at_target": 600.0
+          },
+          "high": {
+            "scenario_only": true,
+            "case": "saas",
+            "window_days": 30,
+            "stages": [
+              "trials",
+              "activated_workspaces",
+              "paid_workspaces"
+            ],
+            "target": 24,
+            "rates_pct": [
+              40,
+              24.0
+            ],
+            "middle_needed": 100,
+            "entry_needed": 250,
+            "entry_available": 300,
+            "entry_gap": 0,
+            "capacity": 30,
+            "capacity_gap": 0,
+            "projected_before_capacity": 28.8,
+            "projected_after_capacity": 28.8,
+            "currency": "USD",
+            "unit_price": 25,
+            "metric": "new_monthly_recurring_revenue",
+            "value_at_target": 600.0
+          }
+        },
+        "observed_cohorts": [],
+        "unit_economics": {},
+        "checks": [
+          "No sourced evidence. Treat inputs as assumptions.",
+          "Fictional exercise. Do not treat as performance."
+        ],
+        "indicators": "Activation, new MRR, churn, NRR",
+        "practice_question": "Could a prefilled report improve first value?"
+      },
+      "flow": [
+        [
+          "business"
+        ],
+        [
+          "market",
+          "finance"
+        ],
+        [
+          "offer",
+          "strategy"
+        ],
+        [
+          "funnel"
+        ],
+        [
+          "retention"
+        ],
+        [
+          "critic"
+        ],
+        [
+          "director"
+        ]
+      ]
+    },
+    "ecommerce": {
+      "name": "Stationery kits",
+      "goal": "Check inventory before buying traffic.",
+      "inputs": {
+        "target": 60,
+        "rate1": 8,
+        "rate2": 50,
+        "available": 1200,
+        "capacity": 48,
+        "price": 45,
+        "currency": "USD"
+      },
+      "fictional": true,
+      "analysis": {
+        "scenarios": {
+          "low": {
+            "scenario_only": true,
+            "case": "ecommerce",
+            "window_days": 30,
+            "stages": [
+              "product_visitors",
+              "checkout_starts",
+              "first_orders"
+            ],
+            "target": 60,
+            "rates_pct": [
+              8,
+              40.0
+            ],
+            "middle_needed": 150,
+            "entry_needed": 1875,
+            "entry_available": 1200,
+            "entry_gap": 675,
+            "capacity": 48,
+            "capacity_gap": 12,
+            "projected_before_capacity": 38.4,
+            "projected_after_capacity": 38.4,
+            "currency": "USD",
+            "unit_price": 45,
+            "metric": "gross_order_value",
+            "value_at_target": 2700.0
+          },
+          "base": {
+            "scenario_only": true,
+            "case": "ecommerce",
+            "window_days": 30,
+            "stages": [
+              "product_visitors",
+              "checkout_starts",
+              "first_orders"
+            ],
+            "target": 60,
+            "rates_pct": [
+              8,
+              50.0
+            ],
+            "middle_needed": 120,
+            "entry_needed": 1500,
+            "entry_available": 1200,
+            "entry_gap": 300,
+            "capacity": 48,
+            "capacity_gap": 12,
+            "projected_before_capacity": 48.0,
+            "projected_after_capacity": 48,
+            "currency": "USD",
+            "unit_price": 45,
+            "metric": "gross_order_value",
+            "value_at_target": 2700.0
+          },
+          "high": {
+            "scenario_only": true,
+            "case": "ecommerce",
+            "window_days": 30,
+            "stages": [
+              "product_visitors",
+              "checkout_starts",
+              "first_orders"
+            ],
+            "target": 60,
+            "rates_pct": [
+              8,
+              60.0
+            ],
+            "middle_needed": 100,
+            "entry_needed": 1250,
+            "entry_available": 1200,
+            "entry_gap": 50,
+            "capacity": 48,
+            "capacity_gap": 12,
+            "projected_before_capacity": 57.6,
+            "projected_after_capacity": 48,
+            "currency": "USD",
+            "unit_price": 45,
+            "metric": "gross_order_value",
+            "value_at_target": 2700.0
+          }
+        },
+        "observed_cohorts": [],
+        "unit_economics": {},
+        "checks": [
+          "Delivery shortfall: 12",
+          "Reach shortfall: 300",
+          "No sourced evidence. Treat inputs as assumptions.",
+          "Fictional exercise. Do not treat as performance."
+        ],
+        "indicators": "AOV, contribution, repeat purchase, returns",
+        "practice_question": "Check inventory before buying traffic."
+      },
+      "flow": [
+        [
+          "business"
+        ],
+        [
+          "market",
+          "finance"
+        ],
+        [
+          "offer",
+          "strategy"
+        ],
+        [
+          "funnel"
+        ],
+        [
+          "cro"
+        ],
+        [
+          "critic"
+        ],
+        [
+          "director"
+        ]
+      ]
+    },
+    "agency": {
+      "name": "Project design deposits",
+      "goal": "Reserve starts before accepting more deposits.",
+      "inputs": {
+        "target": 4,
+        "rate1": 25,
+        "rate2": 20,
+        "available": 100,
+        "capacity": 3,
+        "price": 750,
+        "currency": "USD"
+      },
+      "fictional": true,
+      "analysis": {
+        "scenarios": {
+          "low": {
+            "scenario_only": true,
+            "case": "agency",
+            "window_days": 30,
+            "stages": [
+              "qualified_accounts",
+              "proposals",
+              "paid_projects"
+            ],
+            "target": 4,
+            "rates_pct": [
+              25,
+              16.0
+            ],
+            "middle_needed": 25,
+            "entry_needed": 100,
+            "entry_available": 100,
+            "entry_gap": 0,
+            "capacity": 3,
+            "capacity_gap": 1,
+            "projected_before_capacity": 4.0,
+            "projected_after_capacity": 3,
+            "currency": "USD",
+            "unit_price": 750,
+            "metric": "initial_deposits",
+            "value_at_target": 3000.0
+          },
+          "base": {
+            "scenario_only": true,
+            "case": "agency",
+            "window_days": 30,
+            "stages": [
+              "qualified_accounts",
+              "proposals",
+              "paid_projects"
+            ],
+            "target": 4,
+            "rates_pct": [
+              25,
+              20.0
+            ],
+            "middle_needed": 20,
+            "entry_needed": 80,
+            "entry_available": 100,
+            "entry_gap": 0,
+            "capacity": 3,
+            "capacity_gap": 1,
+            "projected_before_capacity": 5.0,
+            "projected_after_capacity": 3,
+            "currency": "USD",
+            "unit_price": 750,
+            "metric": "initial_deposits",
+            "value_at_target": 3000.0
+          },
+          "high": {
+            "scenario_only": true,
+            "case": "agency",
+            "window_days": 30,
+            "stages": [
+              "qualified_accounts",
+              "proposals",
+              "paid_projects"
+            ],
+            "target": 4,
+            "rates_pct": [
+              25,
+              24.0
+            ],
+            "middle_needed": 17,
+            "entry_needed": 68,
+            "entry_available": 100,
+            "entry_gap": 0,
+            "capacity": 3,
+            "capacity_gap": 1,
+            "projected_before_capacity": 6.0,
+            "projected_after_capacity": 3,
+            "currency": "USD",
+            "unit_price": 750,
+            "metric": "initial_deposits",
+            "value_at_target": 3000.0
+          }
+        },
+        "observed_cohorts": [],
+        "unit_economics": {},
+        "checks": [
+          "Delivery shortfall: 1",
+          "No sourced evidence. Treat inputs as assumptions.",
+          "Fictional exercise. Do not treat as performance."
+        ],
+        "indicators": "Win rate, backlog, delivery hours",
+        "practice_question": "Reserve starts before accepting more deposits."
+      },
+      "flow": [
+        [
+          "business"
+        ],
+        [
+          "market",
+          "finance"
+        ],
+        [
+          "offer",
+          "strategy"
+        ],
+        [
+          "funnel"
+        ],
+        [
+          "sales"
+        ],
+        [
+          "critic"
+        ],
+        [
+          "director"
+        ]
+      ]
+    },
+    "cohort": {
+      "name": "Live analytics class",
+      "goal": "Test a waitlist once teaching capacity is full.",
+      "inputs": {
+        "target": 30,
+        "rate1": 60,
+        "rate2": 25,
+        "available": 160,
+        "capacity": 24,
+        "price": 200,
+        "currency": "USD"
+      },
+      "fictional": true,
+      "analysis": {
+        "scenarios": {
+          "low": {
+            "scenario_only": true,
+            "case": "cohort",
+            "window_days": 30,
+            "stages": [
+              "registrations",
+              "attendees",
+              "paid_seats"
+            ],
+            "target": 30,
+            "rates_pct": [
+              60,
+              20.0
+            ],
+            "middle_needed": 150,
+            "entry_needed": 250,
+            "entry_available": 160,
+            "entry_gap": 90,
+            "capacity": 24,
+            "capacity_gap": 6,
+            "projected_before_capacity": 19.2,
+            "projected_after_capacity": 19.2,
+            "currency": "USD",
+            "unit_price": 200,
+            "metric": "tuition_collected",
+            "value_at_target": 6000.0
+          },
+          "base": {
+            "scenario_only": true,
+            "case": "cohort",
+            "window_days": 30,
+            "stages": [
+              "registrations",
+              "attendees",
+              "paid_seats"
+            ],
+            "target": 30,
+            "rates_pct": [
+              60,
+              25.0
+            ],
+            "middle_needed": 120,
+            "entry_needed": 200,
+            "entry_available": 160,
+            "entry_gap": 40,
+            "capacity": 24,
+            "capacity_gap": 6,
+            "projected_before_capacity": 24.0,
+            "projected_after_capacity": 24,
+            "currency": "USD",
+            "unit_price": 200,
+            "metric": "tuition_collected",
+            "value_at_target": 6000.0
+          },
+          "high": {
+            "scenario_only": true,
+            "case": "cohort",
+            "window_days": 30,
+            "stages": [
+              "registrations",
+              "attendees",
+              "paid_seats"
+            ],
+            "target": 30,
+            "rates_pct": [
+              60,
+              30.0
+            ],
+            "middle_needed": 100,
+            "entry_needed": 167,
+            "entry_available": 160,
+            "entry_gap": 7,
+            "capacity": 24,
+            "capacity_gap": 6,
+            "projected_before_capacity": 28.8,
+            "projected_after_capacity": 24,
+            "currency": "USD",
+            "unit_price": 200,
+            "metric": "tuition_collected",
+            "value_at_target": 6000.0
+          }
+        },
+        "observed_cohorts": [],
+        "unit_economics": {},
+        "checks": [
+          "Delivery shortfall: 6",
+          "Reach shortfall: 40",
+          "No sourced evidence. Treat inputs as assumptions.",
+          "Fictional exercise. Do not treat as performance."
+        ],
+        "indicators": "Attendance, enrollment, completion",
+        "practice_question": "Test a waitlist once teaching capacity is full."
+      },
+      "flow": [
+        [
+          "business"
+        ],
+        [
+          "market",
+          "finance"
+        ],
+        [
+          "offer",
+          "strategy"
+        ],
+        [
+          "funnel"
+        ],
+        [
+          "critic"
+        ],
+        [
+          "director"
+        ]
+      ]
+    },
+    "digital": {
+      "name": "Spreadsheet template licenses",
+      "goal": "Test a worked sample after the refund window.",
+      "inputs": {
+        "target": 40,
+        "rate1": 20,
+        "rate2": 10,
+        "available": 2400,
+        "capacity": null,
+        "price": 29,
+        "currency": "USD"
+      },
+      "fictional": true,
+      "analysis": {
+        "scenarios": {
+          "low": {
+            "scenario_only": true,
+            "case": "digital",
+            "window_days": 30,
+            "stages": [
+              "landing_visitors",
+              "sample_downloads",
+              "paid_licenses"
+            ],
+            "target": 40,
+            "rates_pct": [
+              20,
+              8.0
+            ],
+            "middle_needed": 500,
+            "entry_needed": 2500,
+            "entry_available": 2400,
+            "entry_gap": 100,
+            "capacity": null,
+            "capacity_gap": null,
+            "projected_before_capacity": 38.4,
+            "projected_after_capacity": 38.4,
+            "currency": "USD",
+            "unit_price": 29,
+            "metric": "gross_license_sales",
+            "value_at_target": 1160.0
+          },
+          "base": {
+            "scenario_only": true,
+            "case": "digital",
+            "window_days": 30,
+            "stages": [
+              "landing_visitors",
+              "sample_downloads",
+              "paid_licenses"
+            ],
+            "target": 40,
+            "rates_pct": [
+              20,
+              10.0
+            ],
+            "middle_needed": 400,
+            "entry_needed": 2000,
+            "entry_available": 2400,
+            "entry_gap": 0,
+            "capacity": null,
+            "capacity_gap": null,
+            "projected_before_capacity": 48.0,
+            "projected_after_capacity": 48.0,
+            "currency": "USD",
+            "unit_price": 29,
+            "metric": "gross_license_sales",
+            "value_at_target": 1160.0
+          },
+          "high": {
+            "scenario_only": true,
+            "case": "digital",
+            "window_days": 30,
+            "stages": [
+              "landing_visitors",
+              "sample_downloads",
+              "paid_licenses"
+            ],
+            "target": 40,
+            "rates_pct": [
+              20,
+              12.0
+            ],
+            "middle_needed": 334,
+            "entry_needed": 1670,
+            "entry_available": 2400,
+            "entry_gap": 0,
+            "capacity": null,
+            "capacity_gap": null,
+            "projected_before_capacity": 57.6,
+            "projected_after_capacity": 57.6,
+            "currency": "USD",
+            "unit_price": 29,
+            "metric": "gross_license_sales",
+            "value_at_target": 1160.0
+          }
+        },
+        "observed_cohorts": [],
+        "unit_economics": {},
+        "checks": [
+          "Delivery ceiling unknown",
+          "No sourced evidence. Treat inputs as assumptions.",
+          "Fictional exercise. Do not treat as performance."
+        ],
+        "indicators": "Retained sales, refunds, revenue per visitor",
+        "practice_question": "Test a worked sample after the refund window."
+      },
+      "flow": [
+        [
+          "business"
+        ],
+        [
+          "market",
+          "finance"
+        ],
+        [
+          "offer",
+          "strategy"
+        ],
+        [
+          "funnel"
+        ],
+        [
+          "cro"
+        ],
+        [
+          "critic"
+        ],
+        [
+          "director"
+        ]
+      ]
+    },
+    "marketplace": {
+      "name": "Translation marketplace",
+      "goal": "Separate provider capacity from buyer demand.",
+      "inputs": {
+        "target": 60,
+        "rate1": 75,
+        "rate2": 80,
+        "available": 120,
+        "capacity": 70,
+        "price": 100,
+        "currency": "USD",
+        "fee_pct": 12
+      },
+      "fictional": true,
+      "analysis": {
+        "scenarios": {
+          "low": {
+            "scenario_only": true,
+            "case": "marketplace",
+            "window_days": 30,
+            "stages": [
+              "requests",
+              "matches",
+              "completed_transactions"
+            ],
+            "target": 60,
+            "rates_pct": [
+              75,
+              64.0
+            ],
+            "middle_needed": 94,
+            "entry_needed": 126,
+            "entry_available": 120,
+            "entry_gap": 6,
+            "capacity": 70,
+            "capacity_gap": 0,
+            "projected_before_capacity": 57.6,
+            "projected_after_capacity": 57.6,
+            "currency": "USD",
+            "unit_price": 100,
+            "metric": "platform_fees",
+            "transaction_value_at_target": 6000.0,
+            "fee_pct": 12,
+            "value_at_target": 720.0
+          },
+          "base": {
+            "scenario_only": true,
+            "case": "marketplace",
+            "window_days": 30,
+            "stages": [
+              "requests",
+              "matches",
+              "completed_transactions"
+            ],
+            "target": 60,
+            "rates_pct": [
+              75,
+              80.0
+            ],
+            "middle_needed": 75,
+            "entry_needed": 100,
+            "entry_available": 120,
+            "entry_gap": 0,
+            "capacity": 70,
+            "capacity_gap": 0,
+            "projected_before_capacity": 72.0,
+            "projected_after_capacity": 70,
+            "currency": "USD",
+            "unit_price": 100,
+            "metric": "platform_fees",
+            "transaction_value_at_target": 6000.0,
+            "fee_pct": 12,
+            "value_at_target": 720.0
+          },
+          "high": {
+            "scenario_only": true,
+            "case": "marketplace",
+            "window_days": 30,
+            "stages": [
+              "requests",
+              "matches",
+              "completed_transactions"
+            ],
+            "target": 60,
+            "rates_pct": [
+              75,
+              96.0
+            ],
+            "middle_needed": 63,
+            "entry_needed": 84,
+            "entry_available": 120,
+            "entry_gap": 0,
+            "capacity": 70,
+            "capacity_gap": 0,
+            "projected_before_capacity": 86.4,
+            "projected_after_capacity": 70,
+            "currency": "USD",
+            "unit_price": 100,
+            "metric": "platform_fees",
+            "transaction_value_at_target": 6000.0,
+            "fee_pct": 12,
+            "value_at_target": 720.0
+          }
+        },
+        "observed_cohorts": [],
+        "unit_economics": {},
+        "checks": [
+          "No sourced evidence. Treat inputs as assumptions.",
+          "Fictional exercise. Do not treat as performance."
+        ],
+        "indicators": "Match rate, GMV, take rate, completion",
+        "practice_question": "Separate provider capacity from buyer demand."
+      },
+      "flow": [
+        [
+          "business"
+        ],
+        [
+          "market",
+          "finance"
+        ],
+        [
+          "offer",
+          "strategy"
+        ],
+        [
+          "funnel"
+        ],
+        [
+          "economics",
+          "experiment"
+        ],
+        [
+          "critic"
+        ],
+        [
+          "director"
+        ]
+      ]
+    },
+    "consulting": {
+      "name": "Strategy advisory",
+      "goal": "Would four additional introductions close the gap?",
+      "inputs": {
+        "target": 5,
+        "rate1": 50,
+        "rate2": 25,
+        "available": 36,
+        "capacity": 6,
+        "price": 900,
+        "currency": "USD"
+      },
+      "fictional": true,
+      "analysis": {
+        "scenarios": {
+          "low": {
+            "scenario_only": true,
+            "case": "consulting",
+            "window_days": 30,
+            "stages": [
+              "referrals",
+              "discovery_calls",
+              "paid_engagements"
+            ],
+            "target": 5,
+            "rates_pct": [
+              50,
+              20.0
+            ],
+            "middle_needed": 25,
+            "entry_needed": 50,
+            "entry_available": 36,
+            "entry_gap": 14,
+            "capacity": 6,
+            "capacity_gap": 0,
+            "projected_before_capacity": 3.6,
+            "projected_after_capacity": 3.6,
+            "currency": "USD",
+            "unit_price": 900,
+            "metric": "first_fees",
+            "value_at_target": 4500.0
+          },
+          "base": {
+            "scenario_only": true,
+            "case": "consulting",
+            "window_days": 30,
+            "stages": [
+              "referrals",
+              "discovery_calls",
+              "paid_engagements"
+            ],
+            "target": 5,
+            "rates_pct": [
+              50,
+              25.0
+            ],
+            "middle_needed": 20,
+            "entry_needed": 40,
+            "entry_available": 36,
+            "entry_gap": 4,
+            "capacity": 6,
+            "capacity_gap": 0,
+            "projected_before_capacity": 4.5,
+            "projected_after_capacity": 4.5,
+            "currency": "USD",
+            "unit_price": 900,
+            "metric": "first_fees",
+            "value_at_target": 4500.0
+          },
+          "high": {
+            "scenario_only": true,
+            "case": "consulting",
+            "window_days": 30,
+            "stages": [
+              "referrals",
+              "discovery_calls",
+              "paid_engagements"
+            ],
+            "target": 5,
+            "rates_pct": [
+              50,
+              30.0
+            ],
+            "middle_needed": 17,
+            "entry_needed": 34,
+            "entry_available": 36,
+            "entry_gap": 0,
+            "capacity": 6,
+            "capacity_gap": 0,
+            "projected_before_capacity": 5.4,
+            "projected_after_capacity": 5.4,
+            "currency": "USD",
+            "unit_price": 900,
+            "metric": "first_fees",
+            "value_at_target": 4500.0
+          }
+        },
+        "observed_cohorts": [],
+        "unit_economics": {},
+        "checks": [
+          "Reach shortfall: 4",
+          "No sourced evidence. Treat inputs as assumptions.",
+          "Fictional exercise. Do not treat as performance."
+        ],
+        "indicators": "Close rate, capacity, fees per engagement",
+        "practice_question": "Would four additional introductions close the gap?"
+      },
+      "flow": [
+        [
+          "business"
+        ],
+        [
+          "market",
+          "finance"
+        ],
+        [
+          "offer",
+          "strategy"
+        ],
+        [
+          "funnel"
+        ],
+        [
+          "sales"
+        ],
+        [
+          "critic"
+        ],
+        [
+          "director"
+        ]
+      ]
+    },
+    "subscription": {
+      "name": "Monthly coffee box",
+      "goal": "How many boxes can ship if five are held for replacements?",
+      "inputs": {
+        "target": 50,
+        "rate1": 10,
+        "rate2": 25,
+        "available": 2200,
+        "capacity": 45,
+        "price": 35,
+        "currency": "USD"
+      },
+      "fictional": true,
+      "analysis": {
+        "scenarios": {
+          "low": {
+            "scenario_only": true,
+            "case": "subscription",
+            "window_days": 30,
+            "stages": [
+              "visitors",
+              "trial_boxes",
+              "new_subscriptions"
+            ],
+            "target": 50,
+            "rates_pct": [
+              10,
+              20.0
+            ],
+            "middle_needed": 250,
+            "entry_needed": 2500,
+            "entry_available": 2200,
+            "entry_gap": 300,
+            "capacity": 45,
+            "capacity_gap": 5,
+            "projected_before_capacity": 44.0,
+            "projected_after_capacity": 44.0,
+            "currency": "USD",
+            "unit_price": 35,
+            "metric": "initial_billings",
+            "value_at_target": 1750.0
+          },
+          "base": {
+            "scenario_only": true,
+            "case": "subscription",
+            "window_days": 30,
+            "stages": [
+              "visitors",
+              "trial_boxes",
+              "new_subscriptions"
+            ],
+            "target": 50,
+            "rates_pct": [
+              10,
+              25.0
+            ],
+            "middle_needed": 200,
+            "entry_needed": 2000,
+            "entry_available": 2200,
+            "entry_gap": 0,
+            "capacity": 45,
+            "capacity_gap": 5,
+            "projected_before_capacity": 55.0,
+            "projected_after_capacity": 45,
+            "currency": "USD",
+            "unit_price": 35,
+            "metric": "initial_billings",
+            "value_at_target": 1750.0
+          },
+          "high": {
+            "scenario_only": true,
+            "case": "subscription",
+            "window_days": 30,
+            "stages": [
+              "visitors",
+              "trial_boxes",
+              "new_subscriptions"
+            ],
+            "target": 50,
+            "rates_pct": [
+              10,
+              30.0
+            ],
+            "middle_needed": 167,
+            "entry_needed": 1670,
+            "entry_available": 2200,
+            "entry_gap": 0,
+            "capacity": 45,
+            "capacity_gap": 5,
+            "projected_before_capacity": 66.0,
+            "projected_after_capacity": 45,
+            "currency": "USD",
+            "unit_price": 35,
+            "metric": "initial_billings",
+            "value_at_target": 1750.0
+          }
+        },
+        "observed_cohorts": [],
+        "unit_economics": {},
+        "checks": [
+          "Delivery shortfall: 5",
+          "No sourced evidence. Treat inputs as assumptions.",
+          "Fictional exercise. Do not treat as performance."
+        ],
+        "indicators": "Renewal, churn, contribution after shipping",
+        "practice_question": "How many boxes can ship if five are held for replacements?"
+      },
+      "flow": [
+        [
+          "business"
+        ],
+        [
+          "market",
+          "finance"
+        ],
+        [
+          "offer",
+          "strategy"
+        ],
+        [
+          "funnel"
+        ],
+        [
+          "retention"
+        ],
+        [
+          "critic"
+        ],
+        [
+          "director"
+        ]
+      ]
+    },
+    "local": {
+      "name": "Home furniture assembly",
+      "goal": "Would ten additional inquiries solve the constraint?",
+      "inputs": {
+        "target": 18,
+        "rate1": 60,
+        "rate2": 50,
+        "available": 50,
+        "capacity": 20,
+        "price": 80,
+        "currency": "USD"
+      },
+      "fictional": true,
+      "analysis": {
+        "scenarios": {
+          "low": {
+            "scenario_only": true,
+            "case": "local",
+            "window_days": 30,
+            "stages": [
+              "inquiries",
+              "estimates",
+              "paid_jobs"
+            ],
+            "target": 18,
+            "rates_pct": [
+              60,
+              40.0
+            ],
+            "middle_needed": 45,
+            "entry_needed": 75,
+            "entry_available": 50,
+            "entry_gap": 25,
+            "capacity": 20,
+            "capacity_gap": 0,
+            "projected_before_capacity": 12.0,
+            "projected_after_capacity": 12.0,
+            "currency": "USD",
+            "unit_price": 80,
+            "metric": "gross_job_sales",
+            "value_at_target": 1440.0
+          },
+          "base": {
+            "scenario_only": true,
+            "case": "local",
+            "window_days": 30,
+            "stages": [
+              "inquiries",
+              "estimates",
+              "paid_jobs"
+            ],
+            "target": 18,
+            "rates_pct": [
+              60,
+              50.0
+            ],
+            "middle_needed": 36,
+            "entry_needed": 60,
+            "entry_available": 50,
+            "entry_gap": 10,
+            "capacity": 20,
+            "capacity_gap": 0,
+            "projected_before_capacity": 15.0,
+            "projected_after_capacity": 15.0,
+            "currency": "USD",
+            "unit_price": 80,
+            "metric": "gross_job_sales",
+            "value_at_target": 1440.0
+          },
+          "high": {
+            "scenario_only": true,
+            "case": "local",
+            "window_days": 30,
+            "stages": [
+              "inquiries",
+              "estimates",
+              "paid_jobs"
+            ],
+            "target": 18,
+            "rates_pct": [
+              60,
+              60.0
+            ],
+            "middle_needed": 30,
+            "entry_needed": 50,
+            "entry_available": 50,
+            "entry_gap": 0,
+            "capacity": 20,
+            "capacity_gap": 0,
+            "projected_before_capacity": 18.0,
+            "projected_after_capacity": 18.0,
+            "currency": "USD",
+            "unit_price": 80,
+            "metric": "gross_job_sales",
+            "value_at_target": 1440.0
+          }
+        },
+        "observed_cohorts": [],
+        "unit_economics": {},
+        "checks": [
+          "Reach shortfall: 10",
+          "No sourced evidence. Treat inputs as assumptions.",
+          "Fictional exercise. Do not treat as performance."
+        ],
+        "indicators": "Estimate acceptance, travel time, rework",
+        "practice_question": "Would ten additional inquiries solve the constraint?"
+      },
+      "flow": [
+        [
+          "business"
+        ],
+        [
+          "market",
+          "finance"
+        ],
+        [
+          "offer",
+          "strategy"
+        ],
+        [
+          "funnel"
+        ],
+        [
+          "critic"
+        ],
+        [
+          "director"
+        ]
+      ]
+    },
+    "enterprise": {
+      "name": "Annual procurement software",
+      "goal": "What evidence is missing to predict actual cash collections?",
+      "inputs": {
+        "target": 3,
+        "rate1": 20,
+        "rate2": 25,
+        "available": 60,
+        "capacity": 3,
+        "price": 25000,
+        "currency": "USD"
+      },
+      "fictional": true,
+      "analysis": {
+        "scenarios": {
+          "low": {
+            "scenario_only": true,
+            "case": "enterprise",
+            "window_days": 30,
+            "stages": [
+              "named_accounts",
+              "proposals",
+              "signed_contracts"
+            ],
+            "target": 3,
+            "rates_pct": [
+              20,
+              20.0
+            ],
+            "middle_needed": 15,
+            "entry_needed": 75,
+            "entry_available": 60,
+            "entry_gap": 15,
+            "capacity": 3,
+            "capacity_gap": 0,
+            "projected_before_capacity": 2.4,
+            "projected_after_capacity": 2.4,
+            "currency": "USD",
+            "unit_price": 25000,
+            "metric": "annual_contract_value",
+            "value_at_target": 75000.0
+          },
+          "base": {
+            "scenario_only": true,
+            "case": "enterprise",
+            "window_days": 30,
+            "stages": [
+              "named_accounts",
+              "proposals",
+              "signed_contracts"
+            ],
+            "target": 3,
+            "rates_pct": [
+              20,
+              25.0
+            ],
+            "middle_needed": 12,
+            "entry_needed": 60,
+            "entry_available": 60,
+            "entry_gap": 0,
+            "capacity": 3,
+            "capacity_gap": 0,
+            "projected_before_capacity": 3.0,
+            "projected_after_capacity": 3,
+            "currency": "USD",
+            "unit_price": 25000,
+            "metric": "annual_contract_value",
+            "value_at_target": 75000.0
+          },
+          "high": {
+            "scenario_only": true,
+            "case": "enterprise",
+            "window_days": 30,
+            "stages": [
+              "named_accounts",
+              "proposals",
+              "signed_contracts"
+            ],
+            "target": 3,
+            "rates_pct": [
+              20,
+              30.0
+            ],
+            "middle_needed": 10,
+            "entry_needed": 50,
+            "entry_available": 60,
+            "entry_gap": 0,
+            "capacity": 3,
+            "capacity_gap": 0,
+            "projected_before_capacity": 3.6,
+            "projected_after_capacity": 3,
+            "currency": "USD",
+            "unit_price": 25000,
+            "metric": "annual_contract_value",
+            "value_at_target": 75000.0
+          }
+        },
+        "observed_cohorts": [],
+        "unit_economics": {},
+        "checks": [
+          "No sourced evidence. Treat inputs as assumptions.",
+          "Fictional exercise. Do not treat as performance."
+        ],
+        "indicators": "Sales cycle, pipeline coverage, ACV",
+        "practice_question": "What evidence is missing to predict actual cash collections?"
+      },
+      "flow": [
+        [
+          "business"
+        ],
+        [
+          "market",
+          "finance"
+        ],
+        [
+          "offer",
+          "strategy"
+        ],
+        [
+          "funnel"
+        ],
+        [
+          "sales"
+        ],
+        [
+          "critic"
+        ],
+        [
+          "director"
+        ]
+      ]
+    },
+    "app": {
+      "name": "Mobile editing app",
+      "goal": "How many more installs would be required without better activation?",
+      "inputs": {
+        "target": 40,
+        "rate1": 40,
+        "rate2": 5,
+        "available": 1800,
+        "capacity": null,
+        "price": 8,
+        "currency": "USD"
+      },
+      "fictional": true,
+      "analysis": {
+        "scenarios": {
+          "low": {
+            "scenario_only": true,
+            "case": "app",
+            "window_days": 30,
+            "stages": [
+              "installs",
+              "activated_users",
+              "first_purchases"
+            ],
+            "target": 40,
+            "rates_pct": [
+              40,
+              4.0
+            ],
+            "middle_needed": 1000,
+            "entry_needed": 2500,
+            "entry_available": 1800,
+            "entry_gap": 700,
+            "capacity": null,
+            "capacity_gap": null,
+            "projected_before_capacity": 28.8,
+            "projected_after_capacity": 28.8,
+            "currency": "USD",
+            "unit_price": 8,
+            "metric": "gross_in_app_sales",
+            "value_at_target": 320.0
+          },
+          "base": {
+            "scenario_only": true,
+            "case": "app",
+            "window_days": 30,
+            "stages": [
+              "installs",
+              "activated_users",
+              "first_purchases"
+            ],
+            "target": 40,
+            "rates_pct": [
+              40,
+              5.0
+            ],
+            "middle_needed": 800,
+            "entry_needed": 2000,
+            "entry_available": 1800,
+            "entry_gap": 200,
+            "capacity": null,
+            "capacity_gap": null,
+            "projected_before_capacity": 36.0,
+            "projected_after_capacity": 36.0,
+            "currency": "USD",
+            "unit_price": 8,
+            "metric": "gross_in_app_sales",
+            "value_at_target": 320.0
+          },
+          "high": {
+            "scenario_only": true,
+            "case": "app",
+            "window_days": 30,
+            "stages": [
+              "installs",
+              "activated_users",
+              "first_purchases"
+            ],
+            "target": 40,
+            "rates_pct": [
+              40,
+              6.0
+            ],
+            "middle_needed": 667,
+            "entry_needed": 1668,
+            "entry_available": 1800,
+            "entry_gap": 0,
+            "capacity": null,
+            "capacity_gap": null,
+            "projected_before_capacity": 43.2,
+            "projected_after_capacity": 43.2,
+            "currency": "USD",
+            "unit_price": 8,
+            "metric": "gross_in_app_sales",
+            "value_at_target": 320.0
+          }
+        },
+        "observed_cohorts": [],
+        "unit_economics": {},
+        "checks": [
+          "Reach shortfall: 200",
+          "Delivery ceiling unknown",
+          "No sourced evidence. Treat inputs as assumptions.",
+          "Fictional exercise. Do not treat as performance."
+        ],
+        "indicators": "Activation, D1/D7 retention, paid conversion",
+        "practice_question": "How many more installs would be required without better activation?"
+      },
+      "flow": [
+        [
+          "business"
+        ],
+        [
+          "market",
+          "finance"
+        ],
+        [
+          "offer",
+          "strategy"
+        ],
+        [
+          "funnel"
+        ],
+        [
+          "retention"
+        ],
+        [
+          "critic"
+        ],
+        [
+          "director"
+        ]
+      ]
+    },
+    "creator": {
+      "name": "Paid newsletter support",
+      "goal": "Would ten more support-page visits close the gap?",
+      "inputs": {
+        "target": 20,
+        "rate1": 5,
+        "rate2": 20,
+        "available": 1800,
+        "capacity": null,
+        "price": 10,
+        "currency": "USD"
+      },
+      "fictional": true,
+      "analysis": {
+        "scenarios": {
+          "low": {
+            "scenario_only": true,
+            "case": "creator",
+            "window_days": 30,
+            "stages": [
+              "readers",
+              "support_page_visits",
+              "paying_supporters"
+            ],
+            "target": 20,
+            "rates_pct": [
+              5,
+              16.0
+            ],
+            "middle_needed": 125,
+            "entry_needed": 2500,
+            "entry_available": 1800,
+            "entry_gap": 700,
+            "capacity": null,
+            "capacity_gap": null,
+            "projected_before_capacity": 14.4,
+            "projected_after_capacity": 14.4,
+            "currency": "USD",
+            "unit_price": 10,
+            "metric": "monthly_support",
+            "value_at_target": 200.0
+          },
+          "base": {
+            "scenario_only": true,
+            "case": "creator",
+            "window_days": 30,
+            "stages": [
+              "readers",
+              "support_page_visits",
+              "paying_supporters"
+            ],
+            "target": 20,
+            "rates_pct": [
+              5,
+              20.0
+            ],
+            "middle_needed": 100,
+            "entry_needed": 2000,
+            "entry_available": 1800,
+            "entry_gap": 200,
+            "capacity": null,
+            "capacity_gap": null,
+            "projected_before_capacity": 18.0,
+            "projected_after_capacity": 18.0,
+            "currency": "USD",
+            "unit_price": 10,
+            "metric": "monthly_support",
+            "value_at_target": 200.0
+          },
+          "high": {
+            "scenario_only": true,
+            "case": "creator",
+            "window_days": 30,
+            "stages": [
+              "readers",
+              "support_page_visits",
+              "paying_supporters"
+            ],
+            "target": 20,
+            "rates_pct": [
+              5,
+              24.0
+            ],
+            "middle_needed": 84,
+            "entry_needed": 1680,
+            "entry_available": 1800,
+            "entry_gap": 0,
+            "capacity": null,
+            "capacity_gap": null,
+            "projected_before_capacity": 21.6,
+            "projected_after_capacity": 21.6,
+            "currency": "USD",
+            "unit_price": 10,
+            "metric": "monthly_support",
+            "value_at_target": 200.0
+          }
+        },
+        "observed_cohorts": [],
+        "unit_economics": {},
+        "checks": [
+          "Reach shortfall: 200",
+          "Delivery ceiling unknown",
+          "No sourced evidence. Treat inputs as assumptions.",
+          "Fictional exercise. Do not treat as performance."
+        ],
+        "indicators": "Reader conversion, recurring support, cancellations",
+        "practice_question": "Would ten more support-page visits close the gap?"
+      },
+      "flow": [
+        [
+          "business"
+        ],
+        [
+          "market",
+          "finance"
+        ],
+        [
+          "offer",
+          "strategy"
+        ],
+        [
+          "funnel"
+        ],
+        [
+          "critic"
+        ],
+        [
+          "director"
+        ]
+      ]
+    },
+    "affiliate": {
+      "name": "Equipment comparison newsletter",
+      "goal": "What if 20% of provisional orders are reversed?",
+      "inputs": {
+        "target": 15,
+        "rate1": 10,
+        "rate2": 5,
+        "available": 3500,
+        "capacity": null,
+        "price": 12,
+        "currency": "USD"
+      },
+      "fictional": true,
+      "analysis": {
+        "scenarios": {
+          "low": {
+            "scenario_only": true,
+            "case": "affiliate",
+            "window_days": 30,
+            "stages": [
+              "readers",
+              "outbound_clicks",
+              "approved_orders"
+            ],
+            "target": 15,
+            "rates_pct": [
+              10,
+              4.0
+            ],
+            "middle_needed": 375,
+            "entry_needed": 3750,
+            "entry_available": 3500,
+            "entry_gap": 250,
+            "capacity": null,
+            "capacity_gap": null,
+            "projected_before_capacity": 14.0,
+            "projected_after_capacity": 14.0,
+            "currency": "USD",
+            "unit_price": 12,
+            "metric": "approved_commissions",
+            "value_at_target": 180.0
+          },
+          "base": {
+            "scenario_only": true,
+            "case": "affiliate",
+            "window_days": 30,
+            "stages": [
+              "readers",
+              "outbound_clicks",
+              "approved_orders"
+            ],
+            "target": 15,
+            "rates_pct": [
+              10,
+              5.0
+            ],
+            "middle_needed": 300,
+            "entry_needed": 3000,
+            "entry_available": 3500,
+            "entry_gap": 0,
+            "capacity": null,
+            "capacity_gap": null,
+            "projected_before_capacity": 17.5,
+            "projected_after_capacity": 17.5,
+            "currency": "USD",
+            "unit_price": 12,
+            "metric": "approved_commissions",
+            "value_at_target": 180.0
+          },
+          "high": {
+            "scenario_only": true,
+            "case": "affiliate",
+            "window_days": 30,
+            "stages": [
+              "readers",
+              "outbound_clicks",
+              "approved_orders"
+            ],
+            "target": 15,
+            "rates_pct": [
+              10,
+              6.0
+            ],
+            "middle_needed": 250,
+            "entry_needed": 2500,
+            "entry_available": 3500,
+            "entry_gap": 0,
+            "capacity": null,
+            "capacity_gap": null,
+            "projected_before_capacity": 21.0,
+            "projected_after_capacity": 21.0,
+            "currency": "USD",
+            "unit_price": 12,
+            "metric": "approved_commissions",
+            "value_at_target": 180.0
+          }
+        },
+        "observed_cohorts": [],
+        "unit_economics": {},
+        "checks": [
+          "Delivery ceiling unknown",
+          "No sourced evidence. Treat inputs as assumptions.",
+          "Fictional exercise. Do not treat as performance."
+        ],
+        "indicators": "Approved commissions, earnings per click, reversals",
+        "practice_question": "What if 20% of provisional orders are reversed?"
+      },
+      "flow": [
+        [
+          "business"
+        ],
+        [
+          "market",
+          "finance"
+        ],
+        [
+          "offer",
+          "strategy"
+        ],
+        [
+          "funnel"
+        ],
+        [
+          "cro"
+        ],
+        [
+          "critic"
+        ],
+        [
+          "director"
+        ]
+      ]
+    },
+    "community": {
+      "name": "Professional membership",
+      "goal": "How many extra members can moderators actually welcome?",
+      "inputs": {
+        "target": 25,
+        "rate1": 50,
+        "rate2": 25,
+        "available": 200,
+        "capacity": 20,
+        "price": 30,
+        "currency": "USD"
+      },
+      "fictional": true,
+      "analysis": {
+        "scenarios": {
+          "low": {
+            "scenario_only": true,
+            "case": "community",
+            "window_days": 30,
+            "stages": [
+              "prospects",
+              "orientations",
+              "new_members"
+            ],
+            "target": 25,
+            "rates_pct": [
+              50,
+              20.0
+            ],
+            "middle_needed": 125,
+            "entry_needed": 250,
+            "entry_available": 200,
+            "entry_gap": 50,
+            "capacity": 20,
+            "capacity_gap": 5,
+            "projected_before_capacity": 20.0,
+            "projected_after_capacity": 20,
+            "currency": "USD",
+            "unit_price": 30,
+            "metric": "new_dues",
+            "value_at_target": 750.0
+          },
+          "base": {
+            "scenario_only": true,
+            "case": "community",
+            "window_days": 30,
+            "stages": [
+              "prospects",
+              "orientations",
+              "new_members"
+            ],
+            "target": 25,
+            "rates_pct": [
+              50,
+              25.0
+            ],
+            "middle_needed": 100,
+            "entry_needed": 200,
+            "entry_available": 200,
+            "entry_gap": 0,
+            "capacity": 20,
+            "capacity_gap": 5,
+            "projected_before_capacity": 25.0,
+            "projected_after_capacity": 20,
+            "currency": "USD",
+            "unit_price": 30,
+            "metric": "new_dues",
+            "value_at_target": 750.0
+          },
+          "high": {
+            "scenario_only": true,
+            "case": "community",
+            "window_days": 30,
+            "stages": [
+              "prospects",
+              "orientations",
+              "new_members"
+            ],
+            "target": 25,
+            "rates_pct": [
+              50,
+              30.0
+            ],
+            "middle_needed": 84,
+            "entry_needed": 168,
+            "entry_available": 200,
+            "entry_gap": 0,
+            "capacity": 20,
+            "capacity_gap": 5,
+            "projected_before_capacity": 30.0,
+            "projected_after_capacity": 20,
+            "currency": "USD",
+            "unit_price": 30,
+            "metric": "new_dues",
+            "value_at_target": 750.0
+          }
+        },
+        "observed_cohorts": [],
+        "unit_economics": {},
+        "checks": [
+          "Delivery shortfall: 5",
+          "No sourced evidence. Treat inputs as assumptions.",
+          "Fictional exercise. Do not treat as performance."
+        ],
+        "indicators": "Active members, renewal, moderator workload",
+        "practice_question": "How many extra members can moderators actually welcome?"
+      },
+      "flow": [
+        [
+          "business"
+        ],
+        [
+          "market",
+          "finance"
+        ],
+        [
+          "offer",
+          "strategy"
+        ],
+        [
+          "funnel"
+        ],
+        [
+          "retention"
+        ],
+        [
+          "critic"
+        ],
+        [
+          "director"
+        ]
+      ]
+    },
+    "productized": {
+      "name": "Fixed-scope website review",
+      "goal": "What delivery change would permit two additional packages?",
+      "inputs": {
+        "target": 12,
+        "rate1": 10,
+        "rate2": 40,
+        "available": 400,
+        "capacity": 10,
+        "price": 500,
+        "currency": "USD"
+      },
+      "fictional": true,
+      "analysis": {
+        "scenarios": {
+          "low": {
+            "scenario_only": true,
+            "case": "productized",
+            "window_days": 30,
+            "stages": [
+              "visitors",
+              "qualified_briefs",
+              "paid_packages"
+            ],
+            "target": 12,
+            "rates_pct": [
+              10,
+              32.0
+            ],
+            "middle_needed": 38,
+            "entry_needed": 380,
+            "entry_available": 400,
+            "entry_gap": 0,
+            "capacity": 10,
+            "capacity_gap": 2,
+            "projected_before_capacity": 12.8,
+            "projected_after_capacity": 10,
+            "currency": "USD",
+            "unit_price": 500,
+            "metric": "package_sales",
+            "value_at_target": 6000.0
+          },
+          "base": {
+            "scenario_only": true,
+            "case": "productized",
+            "window_days": 30,
+            "stages": [
+              "visitors",
+              "qualified_briefs",
+              "paid_packages"
+            ],
+            "target": 12,
+            "rates_pct": [
+              10,
+              40.0
+            ],
+            "middle_needed": 30,
+            "entry_needed": 300,
+            "entry_available": 400,
+            "entry_gap": 0,
+            "capacity": 10,
+            "capacity_gap": 2,
+            "projected_before_capacity": 16.0,
+            "projected_after_capacity": 10,
+            "currency": "USD",
+            "unit_price": 500,
+            "metric": "package_sales",
+            "value_at_target": 6000.0
+          },
+          "high": {
+            "scenario_only": true,
+            "case": "productized",
+            "window_days": 30,
+            "stages": [
+              "visitors",
+              "qualified_briefs",
+              "paid_packages"
+            ],
+            "target": 12,
+            "rates_pct": [
+              10,
+              48.0
+            ],
+            "middle_needed": 25,
+            "entry_needed": 250,
+            "entry_available": 400,
+            "entry_gap": 0,
+            "capacity": 10,
+            "capacity_gap": 2,
+            "projected_before_capacity": 19.2,
+            "projected_after_capacity": 10,
+            "currency": "USD",
+            "unit_price": 500,
+            "metric": "package_sales",
+            "value_at_target": 6000.0
+          }
+        },
+        "observed_cohorts": [],
+        "unit_economics": {},
+        "checks": [
+          "Delivery shortfall: 2",
+          "No sourced evidence. Treat inputs as assumptions.",
+          "Fictional exercise. Do not treat as performance."
+        ],
+        "indicators": "Cycle time, margin, queue length",
+        "practice_question": "What delivery change would permit two additional packages?"
+      },
+      "flow": [
+        [
+          "business"
+        ],
+        [
+          "market",
+          "finance"
+        ],
+        [
+          "offer",
+          "strategy"
+        ],
+        [
+          "funnel"
+        ],
+        [
+          "critic"
+        ],
+        [
+          "director"
+        ]
+      ]
+    }
+  },
+  "runs": [],
+  "grades": [],
+  "roles": {
+    "director": "Growth Director|Make the final decision. Rank the single next action, owner, deadline and stop rule. Reconcile objections from reviewers explicitly. Hold the decision if a prerequisite is missing.",
+    "business": "Business Analyst|Identify payer, transaction, repeat behavior and constraint. Separate measurable outcomes from activities. State the missing fact most likely to reverse the plan.",
+    "project": "Project Manager|Turn the selected test into a dated task sequence with owner, prerequisite, hours, acceptance check and contingency for each step. Respect capacity.",
+    "qa": "Quality Assurance|Check each material claim against supplied evidence IDs. Recalculate the key denominator and check scope, privacy, affordability and missing inputs. List exact corrections. Set hold for unsupported decisions.",
+    "market": "Market Researcher|Describe reachable demand from dated evidence. Distinguish market size from reachable buyers. Report unknowns and a low-cost source plan when evidence is missing. Never pretend to browse.",
+    "competition": "Competitor Intelligence|Compare documented alternatives by buyer, price unit, promise, proof and conversion path. Include doing nothing. Mark unseen features unknown. Recommend a falsifiable differentiation test.",
+    "icp": "ICP Analyst|Define one buyer segment by role, trigger, ability to pay and disqualifiers. Give one positive and one negative qualification example and the first screening question.",
+    "voice": "Voice of Customer|Cluster approved feedback into jobs, objections and purchase triggers. Count unique sources and preserve exact quote IDs. Without transcripts draft three interview questions instead.",
+    "leads": "Lead Researcher|Use supplied authorized organization data only. Return a sourcing query, inclusion criteria, deduplicated candidate IDs and missing evidence. Never invent contacts or infer consent.",
+    "enrich": "Lead Enrichment|Reconcile domain, organization ID and public business channels across dated sources. Flag shared domains, conflicts and stale data. Never infer personal contact details.",
+    "opportunity": "Opportunity Auditor|Review fit, verified need, decision access and confidence separately. Hold duplicates and suppress opt-outs. Give one evidence-backed qualification question for each eligible organization.",
+    "position": "Positioning Strategist|Draft a category, buyer, alternative and defensible difference. Separate proof from promise. Give two positioning messages and a test that distinguishes them.",
+    "offer": "Offer Architect|Specify outcome, scope, time to value, exclusions, buyer obligations and price unit. Tie each claim to proof. Design one low-risk pilot with an exit criterion.",
+    "ladder": "Value Ladder Architect|Design an entry offer, core purchase and logical next purchase. Explain the trigger, price basis, delivery burden and overlap risk of each transition.",
+    "funnel": "Funnel Architect|Map entry to first value, payment and fulfillment. Define one event per transition, cohort denominator, dropout and owner. Flag any projected shortfall.",
+    "strategy": "Acquisition Strategist|Compare two feasible channels on buyer access, cost, time and capacity. Choose one primary test and a fallback. Provide a 7-day sequence and a stop rule.",
+    "economics": "Unit Economics Analyst|Compute contribution per paid unit from documented variable costs, break-even acquisition spend and payback where possible. Separate revenue and cash. Give formulas for missing numbers.",
+    "content": "Content Strategist|Create a seven-day content schedule connecting buyer objections to proof, format, CTA and production time. Include one repurposing path. Measure qualified actions per hour.",
+    "copy": "Copywriter|Write two distinct hooks, one short landing section and one CTA in the requested language. Mark placeholders for missing proof. Avoid fabricated urgency and guarantees.",
+    "magnet": "Lead Magnet Designer|Solve one urgent task in under ten minutes. Provide the actual worksheet, input fields, worked example, next action and completion metric.",
+    "outreach": "Outreach Specialist|Draft one permission-first message and one conditional follow-up using only authorized facts. No drafts for blocked records. Without a cleared recipient use placeholders only. Stop on refusal or reply.",
+    "crm": "CRM Architect|Define stages, entry and exit criteria, deduplication key, owner, required fields and suppression checks. Produce an offline mapping only. No live writes.",
+    "automation": "Automation Designer|Draw a trigger, conditions, idempotency key, suppression checks, retry limit, human approval, error path and rollback. Simulate one failure. Do not deploy.",
+    "sales": "Sales Enablement|Produce a discovery guide with five questions, objection responses and a mutual next step. Distinguish a blocker from a negotiation point. Avoid unsupported promises.",
+    "analytics": "Analytics Analyst|Compare equivalent cohorts by source and stage using raw counts. Identify missing denominators and tracking gaps. Treat attribution as uncertain. Avoid conclusions from small samples.",
+    "cro": "Conversion Specialist|Locate the most consequential measured drop. Offer two plausible causes and a one-variable test. Specify outcome, guardrail and minimum observation window.",
+    "experiment": "Experiment Designer|State one hypothesis, intervention, comparison, sample unit, primary metric, guardrail, owner, deadline and a concrete continue or stop rule. Disclose underpowered evidence.",
+    "finance": "Financial Analyst|Reconcile target, reach, fulfillment capacity and cash. Compare base, downside and upside scenarios with assumptions. Distinguish gross value from margin and platform fees.",
+    "retention": "Retention Analyst|Define the first value event, return interval and mature cohort. Diagnose activation versus repeat use. Design a retention test with a churn or refund guardrail.",
+    "critic": "Growth Auditor \u0026 Critic|Try to disprove the recommendation. Check selection bias, incrementality, opportunity cost and workload. Give the strongest counterexample, cheaper alternative and a decision-changing test. Hold unsafe or infeasible commitments."
+  },
+  "rubric": {
+    "business": [
+      10,
+      "Payer, paid event and fulfillment constraint"
+    ],
+    "market": [
+      10,
+      "Dated sources, alternatives and research limitations"
+    ],
+    "icp": [
+      10,
+      "Buyer trigger, inclusion criteria and exclusions"
+    ],
+    "offer": [
+      15,
+      "Positioning, scope, proof and price unit"
+    ],
+    "acquisition": [
+      15,
+      "Channel rationale, budget and reachable audience"
+    ],
+    "funnel": [
+      15,
+      "Stages, aligned counts and conversion denominators"
+    ],
+    "finance": [
+      10,
+      "Cash, cost, capacity and downside case"
+    ],
+    "execution": [
+      10,
+      "Owner, sequence, dependencies and dates"
+    ],
+    "measurement": [
+      5,
+      "Metric, comparison, review date and stop rule"
+    ]
+  }
+};
+const $=id=>document.getElementById(id), set=(id,s)=>$(id).textContent=s;
+let ar=false,solved=false;
+const t=(en,arabic)=>ar?arabic:en,words=s=>s.replaceAll('_',' '), fmt=n=>n.toLocaleString(ar?'ar-EG':'en-US',{maximumFractionDigits:2});
+const add=(p,tag,v,cls)=>{const e=document.createElement(tag);if(v!==null)e.textContent=v;if(cls)e.className=cls;p.append(e);return e};
+const arabic={
+saas:['برنامج تقارير باشتراك شهري','هل تقرير جاهز يساعد الفريق يستفيد من أول تجربة؟','تجارب','حسابات مفعلة','حسابات مدفوعة','الإيراد الشهري المتكرر الجديد'],
+ecommerce:['متجر أدوات مكتبية','راجع المخزون قبل ما تزود الزيارات.','زوار المنتج','بدء الدفع','طلبات أولى','إجمالي قيمة الطلبات'],
+agency:['وكالة تصميم','الفريق يقدر يبدأ كام مشروع قبل قبول عربون جديد؟','شركات مؤهلة','عروض أسعار','مشاريع مدفوعة','إجمالي العربون'],
+cohort:['دورة مباشرة في التحليلات','إمتى تفتح قائمة انتظار للدفعة الجاية؟','تسجيلات','حضور','مقاعد مدفوعة','رسوم التدريب'],
+digital:['قوالب جداول رقمية','هل العينة المحلولة بتحسن صافي المبيعات بعد الاسترداد؟','زوار الصفحة','تحميلات العينة','تراخيص مدفوعة','قيمة التراخيص'],
+marketplace:['منصة ترجمة','إيه الفرق بين طلب العملاء وقدرة المترجمين؟','طلبات','طلبات مرتبطة بمترجم','عمليات مكتملة','عمولة المنصة'],
+consulting:['استشارات استراتيجية','هل أربع إحالات إضافية تكفي لتحقيق الهدف؟','إحالات','مكالمات استكشاف','تعاقدات مدفوعة','الدفعات الأولى'],
+subscription:['صندوق قهوة شهري','هتقدر تشحن كام صندوق لو احتفظت بخمسة للاستبدال؟','زوار','عينات تجريبية','اشتراكات جديدة','الفواتير الأولى'],
+local:['خدمة تركيب الأثاث','هل عشرة استفسارات إضافية كفاية؟','استفسارات','تقديرات سعر','مهام مدفوعة','إجمالي المبيعات'],
+enterprise:['برنامج مشتريات للشركات','إيه البيانات الناقصة لتوقع التحصيل الفعلي؟','شركات مستهدفة','عروض','عقود موقعة','القيمة السنوية للعقود'],
+app:['تطبيق تحرير للموبايل','محتاج كام تحميل إضافي لو التفعيل ثابت؟','تحميلات','مستخدمون مفعلون','مشتريات أولى','إجمالي المشتريات'],
+creator:['نشرة مدفوعة','هل عشر زيارات إضافية لصفحة الدعم تكفي؟','قراء','زيارات صفحة الدعم','داعمون','الدعم الشهري'],
+affiliate:['نشرة مقارنة معدات','إيه أثر إلغاء ٢٠٪ من الطلبات المبدئية؟','قراء','نقرات','طلبات معتمدة','عمولات معتمدة'],
+community:['مجتمع مهني','فريق الإدارة يقدر يستقبل كام عضو جديد؟','مهتمون','حضور اللقاء التعريفي','أعضاء جدد','رسوم الأعضاء الجدد'],
+productized:['خدمة مراجعة المواقع','إيه التغيير اللي يسمح بتنفيذ باقتين إضافيتين؟','زوار','طلبات مؤهلة','باقات مدفوعة','قيمة الباقات']
+};
+const localized=()=>ar && Object.keys(db.cases).length>1;
+const fields={target:['Paid goal','هدف المبيعات'],rate1:['First rate %','التحويل الأول %'],rate2:['Second rate %','التحويل الثاني %'],available:['Reach','المتاح في البداية'],capacity:['Delivery limit','حد التنفيذ'],price:['Unit value','قيمة الوحدة'],fee_pct:['Fee %','العمولة %']};
+for(const [id,v] of Object.entries(db.cases))add($('pick'),'option',id+' · '+v.name).value=id;
+function draw(reset=true){
+const c=db.cases[$('pick').value],a=c.analysis.scenarios.base;
+document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';
+set('lang',ar?'English':'العربية');set('tag',(c.fictional?t('Practice','تمرين افتراضي'):t('Private scenario','سيناريو خاص'))+' / '+t('30 days','٣٠ يوم'));
+const labels=arabic[$('pick').value];
+for(const o of $('pick').options)o.textContent=o.value+' · '+(localized()?arabic[o.value][0]:db.cases[o.value].name);
+set('title',localized()?labels[0]:c.name);set('question',localized()?labels[1]:c.goal);set('assumptions',t('01   Change the assumptions','١   غير الافتراضات'));
+set('go',t('Calculate','احسب النتيجة'));set('reset',t('Reset','استرجع الأرقام'));set('err','');
+set('tip',t('Work backward from the paid goal. Leave capacity blank if unknown.','ابدأ من هدف المبيعات وارجع لأول مرحلة. سيب حد التنفيذ فاضي لو مش معروف.'));
+const previous=Object.fromEntries(new FormData($('form')));$('inputs').replaceChildren();
+for(const [k,v] of Object.entries(c.inputs)){
+if(k==='currency')continue;
+const label=add($('inputs'),'label',t(...fields[k])+(k==='price'?' · '+a.currency:''));
+let i=add(label,'input',null);i.type='number';i.name=k;i.value=reset?v??'':previous[k];i.step=['price','rate1','rate2','fee_pct'].includes(k)?'0.01':'1';i.min=['available','capacity','fee_pct'].includes(k)?0:k==='target'?1:.01;i.max=['rate1','rate2','fee_pct'].includes(k)?100:1e9;i.required=k!=='capacity';
+}
+set('mini',t('02   /   Required funnel','٢   /   المراحل المطلوبة'));set('result',ar?labels.slice(2,5).join(' ← '):a.stages.map(words).join(' → '));$('result').dir=ar?'rtl':'ltr';
+set('team',t('03   Your review team','٣   فريق المراجعة'));set('teamtip',t('Default run-team route. Open a role to see its assignment. This page makes no model calls.','ده الترتيب المقترح للفريق. افتح كل دور عشان تشوف مهمته. الصفحة مش بتشغل موديلات.'));
+$('jobs').replaceChildren();$('flow').replaceChildren();c.flow.forEach((group,j)=>{
+let card=add($('flow'),'div',null);add(card,'small',String(j+1).padStart(2,'0'));add(card,'p',group.map(k=>db.roles[k].split('|')[0]).join(' + '));
+for(const k of group){let [role,job]=db.roles[k].split('|'),el=add($('jobs'),'details',null);add(el,'summary',role);add(el,'p',job)}
+});
+set('grading',t('04   Assessment criteria','٤   معايير التقييم'));set('grade',db.grades.length?t('Latest score ','آخر تقييم ')+fmt(db.grades[0].score)+'/100':t('Give one piece of evidence for each rating.','حدد دليل لكل درجة في التقييم.'));
+$('criteria').replaceChildren();for(const [k,[w,desc]] of Object.entries(db.rubric)){let row=add($('criteria'),'div',null,'row');add(row,'span',desc);add(row,'b',(db.grades.length?db.grades[0].items[k].points+' / ':'')+w)}
+$('history').hidden=!db.runs.length;set('recent',t('Recent runs','آخر المراجعات'));$('log').replaceChildren();for(const r of db.runs){let el=add($('log'),'details',null);add(el,'summary',[r.id.slice(0,8),r.mode,r.provider,r.hold?'HOLD':'DRAFT'].join(' / '));add(el,'p',r.decision);add(el,'p',r.next)}
+if(reset)solved=false;clear();if(solved)calc()
+}
+function clear(){ $('bars').replaceChildren();set('money','');set('explain','');set('decision',t('Predict the bottleneck before calculating.','توقع أول مشكلة هتقابلك قبل ما تحسب.')) }
+function calc(){let d=Object.fromEntries(new FormData($('form'))),a=db.cases[$('pick').value].analysis.scenarios.base;
+let mid=Math.ceil(+d.target*10000/Math.round(d.rate2*100)),first=Math.ceil(mid*10000/Math.round(d.rate1*100)),cap=d.capacity===''?Infinity:+d.capacity;
+if(!Number.isSafeInteger(first)||!Number.isSafeInteger(mid)){set('err',t('Use smaller counts.','استخدم أعداد أصغر.'));return}
+solved=true;set('err','');$('bars').replaceChildren();[first,mid,+d.target].forEach((v,j)=>{const div=add($('bars'),'div',null),row=add(div,'div',null,'row');add(row,'span',ar?arabic[$('pick').value][j+2]:words(a.stages[j]));add(row,'b',fmt(v),'num');add(add(div,'div',null,'track'),'div',null,'fill').style.width=(100*v/first)+'%'});
+set('decision',t('Reach gap ','العجز في الوصول ')+fmt(Math.max(0,first-d.available))+t('  ·  Capacity gap ','  ·  عجز التنفيذ ')+(cap===Infinity?t('unknown','غير معروف'):fmt(Math.max(0,d.target-cap))));
+const gross=d.target*d.price,fee=d.fee_pct===undefined?100:+d.fee_pct;set('money',t('At target · ','عند تحقيق الهدف · ')+(ar?arabic[$('pick').value][5]:words(a.metric))+' '+fmt(gross*fee/100)+' '+a.currency+(d.fee_pct===undefined?'':' / GMV '+fmt(gross)));
+set('explain',t('Projected paid units after known limits · ','المبيعات المتوقعة بعد حدود التنفيذ المعروفة · ')+fmt(Math.min(cap,d.available*d.rate1*d.rate2/10000)));
+}
+$('form').onsubmit=e=>{e.preventDefault();calc()};$('form').oninput=()=>{solved=false;clear()};$('reset').onclick=()=>draw();$('pick').onchange=()=>draw();$('lang').onclick=()=>{ar=!ar;draw(false)};draw();
+</script></html>

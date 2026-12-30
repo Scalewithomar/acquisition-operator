@@ -2,7 +2,7 @@
 
 Choose the closest revenue model. The same designer could sell a monthly app subscription, a custom project or a downloadable template. Each sale needs a different calculation. For a hybrid business, solve one revenue stream at a time.
 
-All six exercises are fictional. Each covers 30 days in USD. Rates are assumptions for practice. Keep the same population through both transitions. Count each entrant once per exercise. Do not browse, spend money or contact anyone.
+All 15 exercises are fictional. Each covers 30 days in USD. Rates are assumptions for practice. Keep the same population through both transitions. Count each entrant once per exercise. Do not browse, spend money or contact anyone.
 
 **Student task.** Name the paid event. Work backward to the intermediate count and starting audience, rounding up at each step. Compare the starting audience with reach and compare paid units with delivery capacity. Calculate the money at target and propose one test. Say when you would stop it.
 
@@ -86,6 +86,100 @@ A platform receives 120 distinct translation requests. Assume 75% find a provide
 <summary>Check the calculation and choose a test</summary>
 
 60 completions require 75 matches and 100 requests. At target, buyers pay $6,000 in transaction value and the platform earns $720 in fees before costs. Available demand implies 72 completions before the supply limit of 70. The resulting fee ceiling is $840. Test adding providers in one underserved category. Stop expanding supply if completion per request stays flat after the next 50 comparable requests.
+</details>
+
+## More revenue models
+
+Use the same 30-day assignment. Identify the paid event, calculate what the target requires and decide whether to increase reach.
+
+### Strategy advisory
+
+Calculator code `consulting`. Start with 36 referrals. Assume 50% reach discovery calls and 25% of those become paid engagements. Target 5 at $900 per unit. Capacity is 6 paid units. Would four additional introductions close the gap?
+
+<details>
+<summary>Check the calculation and choose a test</summary>
+
+You need 20 discovery calls and 40 referrals. At target, first fees would be $4,500.00. Four extra referrals bring the total to 40. Compare partner sources by collected fees per referral. Track close rate, capacity, fees per engagement. Pick one metric as a guardrail and define a stop rule before testing.
+</details>
+
+### Monthly coffee box
+
+Calculator code `subscription`. Start with 2,200 visitors. Assume 10% reach trial boxes and 25% of those become new subscriptions. Target 50 at $35 per unit. Capacity is 45 paid units. How many boxes can ship if five are held for replacements?
+
+<details>
+<summary>Check the calculation and choose a test</summary>
+
+You need 200 trial boxes and 2,000 visitors. At target, initial billings would be $1,750.00. Holding five boxes leaves 40 for new customers. Check shipping margin before promising a discount. Track renewal, churn, contribution after shipping. Pick one metric as a guardrail and define a stop rule before testing.
+</details>
+
+### Home furniture assembly
+
+Calculator code `local`. Start with 50 inquiries. Assume 60% reach estimates and 50% of those become paid jobs. Target 18 at $80 per unit. Capacity is 20 paid units. Would ten additional inquiries solve the constraint?
+
+<details>
+<summary>Check the calculation and choose a test</summary>
+
+You need 36 estimates and 60 inquiries. At target, gross job sales would be $1,440.00. Ten more inquiries bring reach to 60. Verify that travel time still allows 18 completed jobs. Track estimate acceptance, travel time, rework. Pick one metric as a guardrail and define a stop rule before testing.
+</details>
+
+### Annual procurement software
+
+Calculator code `enterprise`. Start with 60 named accounts. Assume 20% reach proposals and 25% of those become signed contracts. Target 3 at $25,000 per unit. Capacity is 3 paid units. What evidence is missing to predict actual cash collections?
+
+<details>
+<summary>Check the calculation and choose a test</summary>
+
+You need 12 proposals and 60 named accounts. At target, annual contract value would be $75,000.00. Signed annual value does not tell you the collection date. Request the invoice schedule and cleared receipts. Track sales cycle, pipeline coverage, acv. Pick one metric as a guardrail and define a stop rule before testing.
+</details>
+
+### Mobile editing app
+
+Calculator code `app`. Start with 1,800 installs. Assume 40% reach activated users and 5% of those become first purchases. Target 40 at $8 per unit. The delivery ceiling is unknown. How many more installs would be required without better activation?
+
+<details>
+<summary>Check the calculation and choose a test</summary>
+
+You need 800 activated users and 2,000 installs. At target, gross in app sales would be $320.00. The shortfall is 200 installs. Compare a guided first action with the existing flow before buying installs. Track activation, d1/d7 retention, paid conversion. Pick one metric as a guardrail and define a stop rule before testing.
+</details>
+
+### Paid newsletter support
+
+Calculator code `creator`. Start with 1,800 readers. Assume 5% reach support page visits and 20% of those become paying supporters. Target 20 at $10 per unit. The delivery ceiling is unknown. Would ten more support-page visits close the gap?
+
+<details>
+<summary>Check the calculation and choose a test</summary>
+
+You need 100 support page visits and 2,000 readers. At target, monthly support would be $200.00. Ten additional visits fill the gap of 10 intermediate actions. Measure paid renewals separately. Track reader conversion, recurring support, cancellations. Pick one metric as a guardrail and define a stop rule before testing.
+</details>
+
+### Equipment comparison newsletter
+
+Calculator code `affiliate`. Start with 3,500 readers. Assume 10% reach outbound clicks and 5% of those become approved orders. Target 15 at $12 per unit. The delivery ceiling is unknown. What if 20% of provisional orders are reversed?
+
+<details>
+<summary>Check the calculation and choose a test</summary>
+
+You need 300 outbound clicks and 3,000 readers. At target, approved commissions would be $180.00. At 80% approval, 15 approved orders need at least 19 provisional orders. Only count cleared commissions. Track approved commissions, earnings per click, reversals. Pick one metric as a guardrail and define a stop rule before testing.
+</details>
+
+### Professional membership
+
+Calculator code `community`. Start with 200 prospects. Assume 50% reach orientations and 25% of those become new members. Target 25 at $30 per unit. Capacity is 20 paid units. How many extra members can moderators actually welcome?
+
+<details>
+<summary>Check the calculation and choose a test</summary>
+
+You need 100 orientations and 200 prospects. At target, new dues would be $750.00. Current capacity allows 20 new members. Recruit moderation help or defer five starts. Track active members, renewal, moderator workload. Pick one metric as a guardrail and define a stop rule before testing.
+</details>
+
+### Fixed-scope website review
+
+Calculator code `productized`. Start with 400 visitors. Assume 10% reach qualified briefs and 40% of those become paid packages. Target 12 at $500 per unit. Capacity is 10 paid units. What delivery change would permit two additional packages?
+
+<details>
+<summary>Check the calculation and choose a test</summary>
+
+You need 30 qualified briefs and 300 visitors. At target, package sales would be $6,000.00. Find time for two additional packages, narrow scope or agree on later delivery. Check rework before raising volume. Track cycle time, margin, queue length. Pick one metric as a guardrail and define a stop rule before testing.
 </details>
 
 ## Apply it to your business

@@ -1,0 +1,20 @@
+{
+  "name": "Monthly reporting software",
+  "case": "saas",
+  "fictional": true,
+  "language": "English",
+  "buyer": "Define the paying segment in this exercise",
+  "goal": "Could a prefilled report improve first value?",
+  "owner": "Student",
+  "inputs": {
+    "target": 24,
+    "rate1": 40,
+    "rate2": 20,
+    "available": 300,
+    "capacity": 30,
+    "price": 25,
+    "currency": "USD"
+  },
+  "evidence": [],
+  "observations": []
+}

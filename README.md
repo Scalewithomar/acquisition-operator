@@ -1,77 +1,53 @@
-# Acquisition Operator V2
+# Acquisition Operator V3
 
-**A practical customer acquisition workflow by Scale With Omar** · [ابدأ بالعربي](START-AR.md) · [Use terms](LICENSE.md)
+**Scale With Omar** · [ابدأ بالعربي](START-AR.md) · [Student workbook](skills/acquisition-operator/references/classroom.md) · [Documentation](docs/README.md) · [License](LICENSE.md)
 
-Start with what the customer pays for. A designer can sell app subscriptions, custom projects or downloadable templates. Those three businesses need different sales calculations.
+How many trials does a software product need to win 24 paid workspaces? What if you can sell five projects but only deliver three? Start with the decision, calculate what it takes, then have specialists challenge your plan.
 
-**Permission to use this material is limited to people Omar Mohamed directly shares it with**, including students in a class he shares it with. A forwarded link or public discovery does not grant permission. See the [Direct Recipient License](LICENSE.md).
+**Access terms** · Omar Mohamed grants usage permission to direct recipients, including students in a class he directly shares this with. A public or forwarded link alone does not grant permission. Read the [Direct Recipient License](LICENSE.md).
 
-## Pick a business model
+## Start in two minutes
 
-| Payment model | Case code | What you will decide |
-| --- | --- | --- |
-| Monthly SaaS subscription | [saas](skills/acquisition-operator/references/classroom.md#saas-subscription) | Can better activation reduce the trials needed for 24 paid workspaces? |
-| Physical e-commerce | [ecommerce](skills/acquisition-operator/references/classroom.md#physical-e-commerce) | Will more visitors help when inventory is limited? |
-| Project-based services | [agency](skills/acquisition-operator/references/classroom.md#project-based-agency) | How many deposits can the team accept for this month's starts? |
-| Live course | [cohort](skills/acquisition-operator/references/classroom.md#cohort-based-education) | Would better attendance solve a teaching capacity problem? |
-| One-time digital sale | [digital](skills/acquisition-operator/references/classroom.md#one-time-digital-product) | How many refunds can you absorb while keeping 40 sales? |
-| Transaction commission | [marketplace](skills/acquisition-operator/references/classroom.md#two-sided-marketplace) | How much of the money buyers pay belongs to the platform? |
+| I want to… | Start here |
+| --- | --- |
+| Try the numbers without installing anything | [Download the student lab](https://github.com/Scalewithomar/acquisition-operator/releases/download/v3.0.0/student-lab.html). Open the HTML file in your browser. Choose a case, predict the bottleneck, then calculate. |
+| Learn with my chat model | Attach the [portable prompt](portable/acquisition-operator.md) in a private chat with enough context. Paste the request below. |
+| Install the skill in a harness | Copy the complete [acquisition-operator folder](skills/acquisition-operator) or use the [adapter guide](adapters/README.md). |
+| Run a project locally | Follow the [CLI walkthrough](docs/OPERATIONS.md). Core calculations use Python 3.10+ and the standard library. |
+| Connect a local model or an MCP client | Follow [providers and MCP](docs/INTEGRATIONS.md). |
+| Review a student's work | Open the [instructor guide](docs/TEACHING.md) and [ratings example](examples/reviewer.json). |
 
-## Start in a chat
+> /teach — Ask what my customers pay for. Choose one exercise that matches my business. Give me the inputs and one question at a time. Wait for my answer before showing any solution. End by changing one assumption and asking whether my decision changes.
 
-1. Copy the [single-file prompt](portable/acquisition-operator.md) using **Raw**, or attach the file to a private chat. No API keys, browsing or Python are required for this exercise.
-2. Choose a code above and replace `[case]` in this message.
+## How it works
 
-> Coach me through [case]. Give me the problem without the solution. Ask one question at a time and wait for my answer. Start with what counts as a sale, then work backward through conversion rates. Give hints before corrections. End by changing one input and ask whether my decision changes. Use only the fictional data. Do not contact anyone.
+1. **Select a business model.** Fifteen [fictional cases](docs/MODELS.md) cover recurring revenue, transactions, services, education, marketplaces and more. Separate streams for hybrid businesses.
+2. **Check the numbers.** Use the calculator to estimate reach, conversion, delivery limits and the value at target. Compare measured cohorts with scenarios.
+3. **Choose a team.** The [26 workflows](skills/acquisition-operator/references/team.md) draw on 30 specialist roles. The standard team uses eight core roles and adds specialists for the selected model. Independent roles can run concurrently.
+4. **Challenge the decision.** A critic checks assumptions before the director summarizes the next test. Holds remain visible. Learning and coaching modes use shorter teaching routes.
+5. **Keep a record.** Each private project stores its brief, dated evidence, decisions, experiments, reports and feedback outside the repository.
 
-3. Open the [worked exercises](skills/acquisition-operator/references/classroom.md) and expand your solution when ready. For a hybrid business, work through each revenue stream separately.
+## First offline run
 
-## Choose your setup
-
-| Environment | Entry point | How to use it |
-| --- | --- | --- |
-| Chat model or local LLM | [Portable prompt](portable/acquisition-operator.md) | Paste as instructions or pass the UTF-8 file as a system message if supported. Allow enough context for the prompt and your inputs. |
-| Agent with skill support | [Skill folder](skills/acquisition-operator) | Copy the complete `acquisition-operator` folder under the harness's skills directory. Keep `SKILL.md`, references, scripts and assets together. |
-| Agent that reads repositories | [AGENTS.md](AGENTS.md) | Open the repository root and ask the agent to follow AGENTS.md. If it does not read instructions automatically, point to that file explicitly. |
-| Python or custom automation | [Python scripts](skills/acquisition-operator/scripts) | Run the commands below. Read the audit JSON file for structured results. |
-
-Text-only models can reason over supplied evidence. File access, web research, code execution and model context limits depend on your host. The Python tools run independently of the model.
-
-## Run the offline lab
-
-Use Python 3.9+ with the standard library. Date defaults use UTC. On Windows, use `py -3` in place of `python3` if needed.
-
-Run these commands from the repository root. The first two compare 40% and 30% activation. Check that the required trial count rises from 300 to 400. Substitute any case code from the table.
-
-The remaining commands demonstrate the optional B2B ledger and organizational audit using a fictional packaging supplier as a potential agency client. Use a fresh output folder each time. The scripts refuse to overwrite existing files.
+Run from the extracted repository. Choose a fresh folder outside any Git checkout. On Windows replace `python3` with `py -3` and use a path such as `"$HOME/ao-class-01"` in PowerShell.
 
 ```sh
-python3 -B skills/acquisition-operator/scripts/funnel.py plan --case saas
-python3 -B skills/acquisition-operator/scripts/funnel.py plan --case saas --rate1 30
-python3 -B skills/acquisition-operator/scripts/funnel.py demo --on 2026-01-10
-mkdir output
-python3 -B skills/acquisition-operator/scripts/audit.py examples/seeds.json output/audit.json --evidence examples/evidence.json --on 2026-01-10
-python3 -B skills/acquisition-operator/scripts/report.py output/audit.json output/report.html
+python3 ao.py route run-team --case saas
+python3 ao.py init "$HOME/ao-class-01" --case saas
+python3 ao.py run "$HOME/ao-class-01" run-team
+python3 ao.py dashboard "$HOME/ao-class-01"
 ```
 
-Open `output/report.html` in a browser for the Arabic report. The sample should have **30/100** for evidence of fit, **50%** evidence coverage and **research** status. A quote form gives buyers a way to reach the supplier. It tells you nothing about whether the supplier wants to hire the agency. [Read the worked example](skills/acquisition-operator/references/classroom.md).
+Open the printed dashboard path. You should see a fictional subscription exercise requiring **300 trials → 120 activated workspaces → 24 paid workspaces**. At $25 each, the target represents $600 in new monthly recurring revenue.
 
-## Apply it to your own work
+Offline mode makes zero model calls. It calculates the scenario and prepares a worksheet with assignments. To generate original specialist drafts, configure an [inference provider](docs/INTEGRATIONS.md) or follow the [native handoff protocol](adapters/README.md). In chat, slash commands are prompt conventions.
 
-> My business is [business and market]. I serve [buyer] when [trigger]. My offer is [offer and exclusions]. Success means [event] by [date]. I have [budget], [sales hours] and [delivery hours]. Here is my anonymized evidence by channel and date [data]. Choose one primary channel and one supporting channel, show the assumptions and design one test with a decision date and stop rule. Draft only.
+## Scope
 
-- [Ten exercises](skills/acquisition-operator/references/plays.md) cover channel planning, warm and cold outreach, lead magnets, hooks, content calendars, paid acquisition, referrals, affiliates and performance review.
-- [Prospecting guide](skills/acquisition-operator/references/prospecting.md) explains evidence fields, deduplication, opt-outs, scoring and offline CRM previews. Score business accounts and referral partners only. Confirm the target criteria before setting `fit_confirmed`. Use anonymous aggregate counts for consumer funnels.
-- [Funnel calculator](skills/acquisition-operator/scripts/funnel.py) uses fictional 30-day USD scenarios. Override `--target`, `--rate1`, `--rate2`, `--available`, `--capacity`, `--price` and marketplace `--fee-pct` as needed. Rates are percentages. `--currency` labels your amounts without converting them. `value_at_target` assumes the goal is met even when there is a capacity gap. An unspecified cap means capacity is unknown.
-- The optional B2B sales ledger tracks one sales process with meetings and contracts. Use `funnel.py init FILE.json --target 4 --currency USD` to start a private ledger and `funnel.py review FILE.json --on YYYY-MM-DD` to review it. Use the [ledger fields](skills/acquisition-operator/references/plays.md#sales-led-b2b-ledger-only) only if the stages match your business.
-- [Source adapters](skills/acquisition-operator/scripts/sources.py) can read saved Parallel results offline. Live Parallel, Firecrawl and Hunter modes require separate credentials, explicit cost approval and `--allow-billable`. They send queries or business domains to external providers. They are optional and outside the classroom exercise.
+- Five modes cover learning, coaching, consulting, drafting and a bounded internal review cycle.
+- The browser lab is a local calculator and team explorer. Its interface supports English and Arabic. Role descriptions, case names and some technical terms remain in English.
+- The optional MCP server exposes six tools. Source adapters support saved results and opt-in external research. Aggregate CSV/JSON import works with normalized exports.
+- No live outreach, CRM mutations, ad spend, scheduled jobs or customer-facing services are enabled. Hosted model calls and external research can send data and incur charges.
+- The B2B audit, ten playbooks, private HTML reports and sales ledger from V2 remain available. [See migration notes and tests](docs/MAINTENANCE.md).
 
-Keep real records outside the repository. Never include credentials, sensitive personal data or personal contact lists in prompts or commits. The examples are fictional. No script sends outreach or writes to a CRM. The optional `--model` switch on funnel demo and review requests a draft from an existing local Ollama service. Omit it for offline calculations.
-
-## Check the installation
-
-```sh
-python3 -B -m unittest discover -s tests -v
-```
-
-The tests use temporary files and synthetic data. If you privately adapt the instructions, regenerate the single prompt from the root with `python3 -B portable/build.py > portable/acquisition-operator.md`.
+[Full manual](docs/README.md) · [Project files](https://github.com/Scalewithomar/acquisition-operator/archive/refs/heads/main.zip) · [Arabic guide](START-AR.md)

@@ -2,7 +2,7 @@
 
 Copyright © 2026 Scale With Omar. All rights reserved except as stated below.
 
-This license covers Acquisition Operator V2, including the instructions, prompts, examples, documentation and software in this repository.
+This license covers Acquisition Operator V3, including the instructions, prompts, examples, documentation and software in this repository.
 
 ## Who has permission
 

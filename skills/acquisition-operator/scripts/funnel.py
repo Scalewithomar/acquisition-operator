@@ -96,6 +96,9 @@ CASES = {
 }
 
 
+from engine.models import EXTRA
+CASES.update(EXTRA)
+
 def plan(
     case,
     target=None,
